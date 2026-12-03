@@ -3,10 +3,14 @@
  * Genera la referencia de la API pública de CuFlora a partir del OpenAPI
  * (ADR-0015 del backend). No se edita a mano lo que este script escribe.
  *
- *   node scripts/generar-docs.mjs [--commit <sha>]
+ *   node scripts/generar-docs.mjs [--commit <sha>] [--completa <openapi.json completo>]
  *
  * Entrada:  desarrolladores/openapi.json   (lo exporta el CI del backend)
  * Salida:   desarrolladores/referencia/index.html y una página por etiqueta
+ *
+ * Con --completa (docs/contratos/openapi.json del monorepo) escribe además
+ * desarrolladores/aplicacion/index.html: solo enumera por módulo las operaciones
+ * que no son públicas (método, ruta y acceso). El OpenAPI completo no se copia al sitio.
  *
  * Sin dependencias: HTML estático con el CSS del portal (assets/estilos.css y
  * assets/desarrolladores.css). Funciona sin JavaScript.
@@ -25,6 +29,8 @@ const arg = (nombre) => {
     return i > -1 ? process.argv[i + 1] : undefined;
 };
 const commit = (arg('--commit') ?? process.env.GITHUB_SHA ?? 'local').slice(0, 7);
+const COMPLETA = arg('--completa');
+const SALIDA_APP = join(RAIZ, 'desarrolladores', 'aplicacion');
 
 /** Orden y textos de cada etiqueta. Una etiqueta nueva en el OpenAPI sale al final. */
 const ETIQUETAS = {
@@ -260,6 +266,7 @@ function paginaIndice(grupos, doc) {
       <div>
         <h2>Referencia</h2>
         <p class="intro">Todas las operaciones son de lectura y piden una llave de API, salvo las de imágenes. Servidor: <code>${esc(doc.servers?.[0]?.url ?? BASE)}</code>.</p>
+        <p class="intro">Las demás operaciones las usa la app y piden una sesión: se enumeran en <a href="../aplicacion/">Operaciones de la aplicación</a>.</p>
       </div>
       <ul class="ref-lista">${filas}
       </ul>
@@ -277,6 +284,82 @@ function paginaIndice(grupos, doc) {
     });
 }
 
+/** Módulos de la API de la app: nombre en español y para qué sirve. La clave es la etiqueta del OpenAPI. */
+const MODULOS = [
+    ['Autenticación', ['auth'], 'Registro, inicio y cierre de sesión, verificación del correo y recuperación de la contraseña.'],
+    ['Usuarios', ['users'], 'Cuentas, perfil y dispositivos que reciben notificaciones.'],
+    ['Roles y permisos', ['roles', 'permissions'], 'Plantillas de permisos por rol y ajustes por cuenta.'],
+    ['Llaves de API', ['api-keys'], 'Crear, consultar y revocar las llaves con las que se usa la API pública.'],
+    ['Bitácora', ['audit'], 'Registro de accesos y cambios, solo para administración.'],
+    ['Plantas', ['plants'], 'Alta, edición y baja de ejemplares; etiquetas QR.'],
+    ['Taxonomía', ['family', 'genus', 'species'], 'Alta, edición y baja de familias, géneros y especies.'],
+    ['Mapas', ['flora-maps'], 'Mapas de flora, ortofotos, importación desde QGIS y ubicación de los ejemplares.'],
+    ['Zonas', ['zones'], 'Zonas dentro de un mapa y su mapa de detalle.'],
+    ['Reportes', ['reports', 'report-categories', 'report-measurements', 'report-images'], 'Observaciones de campo, sus categorías, mediciones y fotos: alta, respuesta y edición.'],
+    ['Imágenes', ['images'], 'Subida de fotos y ortofotos, y quién subió cada una.'],
+    ['Suscripciones', ['subscriptions'], 'Seguir un ejemplar, una zona o un mapa para recibir avisos.'],
+    ['Notificaciones', ['notifications'], 'Avisos recibidos y su estado de lectura.'],
+    ['Estado del servidor', ['root', 'health', 'features', 'status'], 'Si el servidor responde y qué módulos tiene encendidos.'],
+];
+
+function acceso(op) {
+    if (op['x-abierta'] || (Array.isArray(op.security) && op.security.length === 0)) return 'Abierta';
+    const permisos = op['x-permisos'] ?? [];
+    const base = permisos.length ? `Permiso ${permisos.map((p) => `<code>${esc(p)}</code>`).join(' ')}` : 'Sesión iniciada';
+    return op['x-visitante'] ? `${base} · también visitante sin cuenta, si el servidor lo permite` : base;
+}
+
+function paginaAplicacion(completa) {
+    const modulo = new Map(MODULOS.flatMap(([nombre, etiquetas]) => etiquetas.map((e) => [e, nombre])));
+    const grupos = new Map(MODULOS.map(([nombre]) => [nombre, []]));
+    const metodos = ['get', 'post', 'put', 'patch', 'delete'];
+    for (const [ruta, item] of Object.entries(completa.paths ?? {})) {
+        for (const metodo of metodos) {
+            const op = item[metodo];
+            if (!op || op['x-publica']) continue;
+            const nombre = modulo.get(op.tags?.[0]) ?? 'Otros';
+            if (!grupos.has(nombre)) grupos.set(nombre, []);
+            grupos.get(nombre).push({ metodo, ruta, op });
+        }
+    }
+    for (const ops of grupos.values()) ops.sort((a, b) => a.ruta.localeCompare(b.ruta) || metodos.indexOf(a.metodo) - metodos.indexOf(b.metodo));
+    const llenos = [...grupos.entries()].filter(([, ops]) => ops.length);
+    const total = llenos.reduce((n, [, ops]) => n + ops.length, 0);
+    const intro = new Map(MODULOS.map(([nombre, , texto]) => [nombre, texto]));
+    const secciones = llenos.map(([nombre, ops]) => `
+        <table class="params" id="${slugDe(nombre)}">
+          <caption>${esc(nombre)} · ${ops.length} ${ops.length === 1 ? 'operación' : 'operaciones'}. ${esc(intro.get(nombre) ?? '')}</caption>
+          <tbody>
+            ${ops.map(({ metodo, ruta, op }) => `<tr><th scope="row">${esc(metodo.toUpperCase())} ${esc(ruta)}</th><td>${acceso(op)}</td></tr>`).join('\n            ')}
+          </tbody>
+        </table>`).join('');
+    const indice = llenos.map(([nombre, ops]) => `<li><a href="#${slugDe(nombre)}">${esc(nombre)} (${ops.length})</a></li>`).join('\n          ');
+    const cuerpo = `
+  <section class="panel">
+    <div class="wrap sec-grid">
+      <div>
+        <h2>Operaciones de la aplicación</h2>
+        <p class="intro">Son las que usan la app móvil y el panel web. Piden una sesión iniciada y el permiso indicado; una llave de API no las abre. Se enumeran para mostrar el alcance completo de la API, no para usarlas desde otros programas: para eso está la <a href="../referencia/">API pública</a>.</p>
+        <ul class="indice">
+          ${indice}
+        </ul>
+      </div>
+      <div class="prosa">${secciones}
+      </div>
+    </div>
+  </section>`;
+    return plantilla({
+        titulo: 'Operaciones de la aplicación · API de CuFlora',
+        descripcion: 'Resumen por módulo de las operaciones de la API de CuFlora que usa la aplicación y que piden sesión.',
+        raiz: '../../',
+        actual: 'referencia',
+        migas: '<a href="../">Desarrolladores</a> / <a href="../referencia/">Referencia</a> / Operaciones de la aplicación',
+        h1: 'Operaciones de la aplicación',
+        lead: esc(`${total} operaciones en ${llenos.length} módulos, además de las ${Object.values(completa.paths ?? {}).reduce((n, item) => n + metodos.filter((m) => item[m]?.['x-publica']).length, 0)} de la API pública.`),
+        cuerpo,
+    });
+}
+
 const doc = JSON.parse(readFileSync(ENTRADA, 'utf8'));
 const grupos = agrupar(doc);
 
@@ -288,3 +371,10 @@ for (const [etiqueta, ops] of grupos) {
     writeFileSync(join(SALIDA, `${slugDe(etiqueta)}.html`), paginaEtiqueta(etiqueta, ops));
 }
 console.log(`✓ ${grupos.length} páginas de referencia (${grupos.reduce((n, [, o]) => n + o.length, 0)} operaciones) en ${SALIDA}: ${readdirSync(SALIDA).join(', ')}`);
+
+if (COMPLETA) {
+    const completa = JSON.parse(readFileSync(COMPLETA, 'utf8'));
+    mkdirSync(SALIDA_APP, { recursive: true });
+    writeFileSync(join(SALIDA_APP, 'index.html'), paginaAplicacion(completa));
+    console.log(`✓ Operaciones de la aplicación en ${SALIDA_APP}`);
+}

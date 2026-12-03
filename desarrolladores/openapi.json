@@ -36,10 +36,11 @@
         "tags": [
           "Imágenes"
         ],
+        "x-abierta": true,
+        "security": [],
         "x-publica": true,
         "description": "Tamaño y tipo de una imagen, sin descargarla. No pide llave.",
-        "x-tipo": "abierta",
-        "security": []
+        "x-tipo": "abierta"
       }
     },
     "/images/{id}": {
@@ -53,6 +54,14 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "variante",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -63,11 +72,12 @@
         "tags": [
           "Imágenes"
         ],
+        "x-abierta": true,
+        "security": [],
         "x-publica": true,
         "summary": "Descargar una imagen",
         "description": "El archivo de una imagen (foto o ortofoto). No pide llave. Acepta `Range` para descargas parciales; las ortofotos pueden pesar varios MB.",
-        "x-tipo": "abierta",
-        "security": []
+        "x-tipo": "abierta"
       }
     },
     "/plants/export": {
@@ -205,15 +215,17 @@
         "x-permisos": [
           "plants:read"
         ],
+        "x-visitante": true,
         "x-publica": true,
         "summary": "Listar plantas",
-        "description": "Ejemplares registrados, paginados. Con `in.species=true` trae la especie de cada uno en la misma petición: es mejor que pedir el detalle de cada planta.",
+        "description": "Ejemplares registrados, paginados. Con `in.species=true` trae la especie de cada uno en la misma petición: es mejor que pedir el detalle de cada planta. Con `in.placementMap=true` trae las coordenadas: `placement.position` (`{ lat, lng }` en WGS84) y `placement.positionSource`, que dice de dónde salen: `pixel` (punto marcado sobre la ortofoto georreferenciada, la más exacta) o `gps` (media de las lecturas de campo, cuando no hay punto). Sin ese include no hay `position`. Una planta asignada solo a una zona, sin punto ni GPS, trae `position: null`.",
         "x-tipo": "lista",
         "x-filtros": [
           "speciesId",
           "genusId",
           "familyId",
-          "mapId"
+          "mapId",
+          "zoneId"
         ],
         "x-includes": [
           "family",
@@ -305,6 +317,7 @@
         "x-permisos": [
           "plants:read"
         ],
+        "x-visitante": true,
         "x-publica": true,
         "summary": "Buscar plantas",
         "description": "Busca por nombre científico, nombre común o id (`term`; varias palabras deben aparecer todas). Devuelve una página como el listado.",
@@ -313,7 +326,8 @@
           "speciesId",
           "genusId",
           "familyId",
-          "mapId"
+          "mapId",
+          "zoneId"
         ],
         "x-includes": [
           "family",
@@ -369,9 +383,10 @@
         "x-permisos": [
           "plants:read"
         ],
+        "x-visitante": true,
         "x-publica": true,
         "summary": "Ver una planta",
-        "description": "Un ejemplar por su id. Con `in.placementLocation=true` y `in.placementZone=true` trae dónde está.",
+        "description": "Un ejemplar por su id. Con `in.placementMap=true` trae su zona, su mapa y las coordenadas en `placement.position` (`{ lat, lng }`, WGS84), con `placement.positionSource` en `pixel` o `gps` (ver el listado).",
         "x-tipo": "detalle",
         "x-includes": [
           "family",
@@ -451,6 +466,7 @@
         "x-permisos": [
           "genus:read"
         ],
+        "x-visitante": true,
         "x-publica": true,
         "summary": "Listar géneros",
         "description": "Géneros registrados, paginados. Filtra por familia con `fi.familyId_eq`.",
@@ -503,6 +519,7 @@
         "x-permisos": [
           "genus:read"
         ],
+        "x-visitante": true,
         "x-publica": true,
         "summary": "Ver un género",
         "description": "Un género por su id.",
@@ -579,6 +596,7 @@
         "x-permisos": [
           "species:read"
         ],
+        "x-visitante": true,
         "x-publica": true,
         "summary": "Listar especies",
         "description": "Especies registradas, paginadas.",
@@ -634,6 +652,7 @@
         "x-permisos": [
           "species:read"
         ],
+        "x-visitante": true,
         "x-publica": true,
         "summary": "Ver una especie",
         "description": "Una especie por su id. Con `in.plants=true` trae sus ejemplares.",
@@ -709,6 +728,7 @@
         "x-permisos": [
           "family:read"
         ],
+        "x-visitante": true,
         "x-publica": true,
         "summary": "Listar familias",
         "description": "Familias botánicas registradas, paginadas.",
@@ -760,6 +780,7 @@
         "x-permisos": [
           "family:read"
         ],
+        "x-visitante": true,
         "x-publica": true,
         "summary": "Ver una familia",
         "description": "Una familia por su id. Con `in.genera=true` trae sus géneros.",
@@ -939,7 +960,7 @@
             "description": "Archivo CSV",
             "content": {
               "text/csv": {
-                "example": "id,fecha,categoria,subtipo,planta,…"
+                "example": "Id reporte,Fecha,Id planta,Planta,Nombre científico,Zona,Categoría,Subtipo,Descripción,Responde a,Tipo de respuesta,Medición,Unidad,Imágenes"
               }
             }
           }
@@ -952,7 +973,7 @@
           "reports:export"
         ],
         "x-publica": true,
-        "description": "Los reportes de las plantas de una zona en un CSV.",
+        "description": "Los reportes de las plantas de una zona en un CSV. Con llave no trae la columna Autor: la API pública no expone datos de personas.",
         "x-tipo": "exportacion"
       }
     },
@@ -1026,6 +1047,9 @@
         "summary": "Listar mapas",
         "description": "Mapas de flora: una ortofoto georreferenciada con sus zonas.",
         "x-tipo": "lista",
+        "x-filtros": [
+          "zoneId"
+        ],
         "x-includes": [
           "placements",
           "plants",
@@ -1131,11 +1155,12 @@
             "description": "Archivo CSV",
             "content": {
               "text/csv": {
-                "example": "id,fecha,categoria,subtipo,planta,…"
+                "example": "Id reporte,Fecha,Id planta,Planta,Nombre científico,Categoría,Subtipo,Descripción,Responde a,Tipo de respuesta,Medición,Unidad,Imágenes"
               }
             }
           }
         },
+        "summary": "Exportar reportes a CSV",
         "tags": [
           "Reportes"
         ],
@@ -1143,8 +1168,7 @@
           "reports:export"
         ],
         "x-publica": true,
-        "summary": "Exportar reportes a CSV",
-        "description": "Reportes en un CSV. Filtra por planta (`subjectId`) y por día (`from`, `to`, en formato AAAA-MM-DD, incluidos).",
+        "description": "Reportes en un CSV. Filtra por planta (`subjectId`) y por día (`from`, `to`, en formato AAAA-MM-DD, incluidos). Con llave no trae la columna Autor: la API pública no expone datos de personas.",
         "x-tipo": "exportacion"
       }
     },
@@ -1190,7 +1214,7 @@
             "description": "Archivo CSV",
             "content": {
               "text/csv": {
-                "example": "planta,metrica,valor,unidad,año,…"
+                "example": "Id reporte,Fecha,Id planta,Planta,Qué se midió,Valor,Unidad,Año,Es corrección,Corrige a"
               }
             }
           }
@@ -1203,7 +1227,7 @@
           "reports:export"
         ],
         "x-publica": true,
-        "description": "Un renglón por medición, en un CSV para análisis. Filtra por planta (`subjectId`), por qué se midió (`subcategoryId`) y por día (`from`, `to`).",
+        "description": "Un renglón por medición, en un CSV para análisis. Filtra por planta (`subjectId`), por qué se midió (`subcategoryId`) y por día (`from`, `to`). Con llave no trae la columna Autor: la API pública no expone datos de personas.",
         "x-tipo": "exportacion"
       }
     },
@@ -1286,7 +1310,10 @@
           "parentId",
           "createdAt",
           "createdFrom",
-          "createdTo"
+          "createdTo",
+          "mainCategoryId",
+          "subcategoryId",
+          "thread"
         ],
         "x-includes": [
           "children",
@@ -1425,7 +1452,7 @@
         "description": "Las 8 categorías raíz y sus subtipos. Un subtipo tiene `parentId`; los de medidas traen `defaultUnit`.",
         "x-tipo": "lista",
         "x-filtros": [
-          "parent"
+          "parentId"
         ],
         "x-includes": [
           "parent",

@@ -54,7 +54,7 @@
         <details id="get-plants" open>
           <summary><span class="clave"><span class="metodo">GET</span></span><h3><span class="ruta">/plants</span><span class="res">Listar plantas</span></h3><span class="marcador" aria-hidden="true">+</span></summary>
           <div class="cuerpo">
-            <p>Ejemplares registrados, paginados. Con <code>in.species=true</code> trae la especie de cada uno en la misma petición: es mejor que pedir el detalle de cada planta.</p>
+            <p>Ejemplares registrados, paginados. Con <code>in.species=true</code> trae la especie de cada uno en la misma petición: es mejor que pedir el detalle de cada planta. Con <code>in.placementMap=true</code> trae las coordenadas: <code>placement.position</code> (<code>{ lat, lng }</code> en WGS84) y <code>placement.positionSource</code>, que dice de dónde salen: <code>pixel</code> (punto marcado sobre la ortofoto georreferenciada, la más exacta) o <code>gps</code> (media de las lecturas de campo, cuando no hay punto). Sin ese include no hay <code>position</code>. Una planta asignada solo a una zona, sin punto ni GPS, trae <code>position: null</code>.</p>
             <dl class="ficha">
               <dt>Tipo</dt><dd>Lista paginada</dd>
               <dt>Permiso</dt><dd><code>plants:read</code></dd>
@@ -66,7 +66,7 @@
                 <tr><th scope="row">pageSize</th><td class="tipo">consulta · entero</td><td>Registros por página. Con llave, máximo 100.</td></tr>
               </tbody>
             </table>
-            <div><span class="chips-titulo">Filtros · fi.&lt;campo&gt;_&lt;operador&gt;=valor</span><div class="chips"><code>speciesId</code><code>genusId</code><code>familyId</code><code>mapId</code></div></div>
+            <div><span class="chips-titulo">Filtros · fi.&lt;campo&gt;_&lt;operador&gt;=valor</span><div class="chips"><code>speciesId</code><code>genusId</code><code>familyId</code><code>mapId</code><code>zoneId</code></div></div>
             <div><span class="chips-titulo">Relaciones (includes) · in.&lt;relación&gt;=true</span><div class="chips"><code>family</code><code>genera</code><code>species</code><code>images</code><code>placement</code><code>tree</code><code>placementLocation</code><code>placementZone</code><code>placementMap</code></div></div>
             <div><span class="chips-titulo">Respuesta 200 · application/json · ejemplo</span><pre class="codigo">{
   &quot;data&quot;: [
@@ -126,7 +126,7 @@ const datos = await r.json();</pre></details>
                 <tr><th scope="row">term</th><td class="tipo">consulta · texto</td><td>Texto a buscar.</td></tr>
               </tbody>
             </table>
-            <div><span class="chips-titulo">Filtros · fi.&lt;campo&gt;_&lt;operador&gt;=valor</span><div class="chips"><code>speciesId</code><code>genusId</code><code>familyId</code><code>mapId</code></div></div>
+            <div><span class="chips-titulo">Filtros · fi.&lt;campo&gt;_&lt;operador&gt;=valor</span><div class="chips"><code>speciesId</code><code>genusId</code><code>familyId</code><code>mapId</code><code>zoneId</code></div></div>
             <div><span class="chips-titulo">Relaciones (includes) · in.&lt;relación&gt;=true</span><div class="chips"><code>family</code><code>genera</code><code>species</code><code>images</code><code>placement</code><code>tree</code><code>placementLocation</code><code>placementZone</code><code>placementMap</code></div></div>
             <div><span class="chips-titulo">Respuesta 200 · application/json · ejemplo</span><pre class="codigo">{
   &quot;data&quot;: [
@@ -173,7 +173,7 @@ const datos = await r.json();</pre></details>
         <details id="get-plants-id">
           <summary><span class="clave"><span class="metodo">GET</span></span><h3><span class="ruta">/plants/{id}</span><span class="res">Ver una planta</span></h3><span class="marcador" aria-hidden="true">+</span></summary>
           <div class="cuerpo">
-            <p>Un ejemplar por su id. Con <code>in.placementLocation=true</code> y <code>in.placementZone=true</code> trae dónde está.</p>
+            <p>Un ejemplar por su id. Con <code>in.placementMap=true</code> trae su zona, su mapa y las coordenadas en <code>placement.position</code> (<code>{ lat, lng }</code>, WGS84), con <code>placement.positionSource</code> en <code>pixel</code> o <code>gps</code> (ver el listado).</p>
             <dl class="ficha">
               <dt>Tipo</dt><dd>Un registro</dd>
               <dt>Permiso</dt><dd><code>plants:read</code></dd>
@@ -263,7 +263,7 @@ const csv = await r.text();</pre></details>
 
 <footer>
   <div class="wrap foot">
-    <span class="mono generada">Generada desde la rama master @2713650 · <a href="../../desarrolladores/openapi.json">openapi.json</a></span>
+    <span class="mono generada">Generada desde la rama master @9181db5 · <a href="../../desarrolladores/openapi.json">openapi.json</a></span>
     <span class="mono">CuFlora © 2026 · <a href="mailto:claudio.rodriguez4333@alumnos.udg.mx?subject=API%20CuFlora">Contacto</a></span>
   </div>
 </footer>

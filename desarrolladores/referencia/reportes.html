@@ -72,7 +72,7 @@
                 <tr><th scope="row">pageSize</th><td class="tipo">consulta · entero</td><td>Registros por página. Con llave, máximo 100.</td></tr>
               </tbody>
             </table>
-            <div><span class="chips-titulo">Filtros · fi.&lt;campo&gt;_&lt;operador&gt;=valor</span><div class="chips"><code>subjectId</code><code>reporterId</code><code>parentId</code><code>createdAt</code><code>createdFrom</code><code>createdTo</code></div></div>
+            <div><span class="chips-titulo">Filtros · fi.&lt;campo&gt;_&lt;operador&gt;=valor</span><div class="chips"><code>subjectId</code><code>reporterId</code><code>parentId</code><code>createdAt</code><code>createdFrom</code><code>createdTo</code><code>mainCategoryId</code><code>subcategoryId</code><code>thread</code></div></div>
             <div><span class="chips-titulo">Relaciones (includes) · in.&lt;relación&gt;=true</span><div class="chips"><code>children</code><code>images</code><code>mainCategory</code><code>measurement</code><code>parent</code><code>subcategory</code></div></div>
             <div><span class="chips-titulo">Respuesta 200 · application/json · ejemplo</span><pre class="codigo">{
   &quot;data&quot;: [
@@ -187,7 +187,7 @@ const datos = await r.json();</pre></details>
                 <tr><th scope="row">pageSize</th><td class="tipo">consulta · entero</td><td>Registros por página. Con llave, máximo 100.</td></tr>
               </tbody>
             </table>
-            <div><span class="chips-titulo">Filtros · fi.&lt;campo&gt;_&lt;operador&gt;=valor</span><div class="chips"><code>parent</code></div></div>
+            <div><span class="chips-titulo">Filtros · fi.&lt;campo&gt;_&lt;operador&gt;=valor</span><div class="chips"><code>parentId</code></div></div>
             <div><span class="chips-titulo">Relaciones (includes) · in.&lt;relación&gt;=true</span><div class="chips"><code>parent</code><code>subcategories</code></div></div>
             <div><span class="chips-titulo">Respuesta 200 · application/json · ejemplo</span><pre class="codigo">{
   &quot;data&quot;: [
@@ -466,7 +466,7 @@ const datos = await r.json();</pre></details>
         <details id="get-reports-export">
           <summary><span class="clave"><span class="metodo">GET</span></span><h3><span class="ruta">/reports/export</span><span class="res">Exportar reportes a CSV</span></h3><span class="marcador" aria-hidden="true">+</span></summary>
           <div class="cuerpo">
-            <p>Reportes en un CSV. Filtra por planta (<code>subjectId</code>) y por día (<code>from</code>, <code>to</code>, en formato AAAA-MM-DD, incluidos).</p>
+            <p>Reportes en un CSV. Filtra por planta (<code>subjectId</code>) y por día (<code>from</code>, <code>to</code>, en formato AAAA-MM-DD, incluidos). Con llave no trae la columna Autor: la API pública no expone datos de personas.</p>
             <dl class="ficha">
               <dt>Tipo</dt><dd>Archivo CSV · 10 por hora por llave</dd>
               <dt>Permiso</dt><dd><code>reports:export</code></dd>
@@ -482,7 +482,7 @@ const datos = await r.json();</pre></details>
             </table>
             
             
-            <div><span class="chips-titulo">Respuesta 200 · text/csv · ejemplo</span><pre class="codigo">id,fecha,categoria,subtipo,planta,…</pre></div>
+            <div><span class="chips-titulo">Respuesta 200 · text/csv · ejemplo</span><pre class="codigo">Id reporte,Fecha,Id planta,Planta,Nombre científico,Categoría,Subtipo,Descripción,Responde a,Tipo de respuesta,Medición,Unidad,Imágenes</pre></div>
             <div class="ejemplos">
               <details open><summary>curl</summary><pre class="codigo">curl -H &quot;Authorization: Bearer $CUFLORA_KEY&quot; \
   &quot;https://cuflora.kawi.page/reports/export&quot; \
@@ -504,7 +504,7 @@ const csv = await r.text();</pre></details>
         <details id="get-reports-measurements-export">
           <summary><span class="clave"><span class="metodo">GET</span></span><h3><span class="ruta">/reports/measurements/export</span><span class="res">Exportar mediciones a CSV</span></h3><span class="marcador" aria-hidden="true">+</span></summary>
           <div class="cuerpo">
-            <p>Un renglón por medición, en un CSV para análisis. Filtra por planta (<code>subjectId</code>), por qué se midió (<code>subcategoryId</code>) y por día (<code>from</code>, <code>to</code>).</p>
+            <p>Un renglón por medición, en un CSV para análisis. Filtra por planta (<code>subjectId</code>), por qué se midió (<code>subcategoryId</code>) y por día (<code>from</code>, <code>to</code>). Con llave no trae la columna Autor: la API pública no expone datos de personas.</p>
             <dl class="ficha">
               <dt>Tipo</dt><dd>Archivo CSV · 10 por hora por llave</dd>
               <dt>Permiso</dt><dd><code>reports:export</code></dd>
@@ -520,7 +520,7 @@ const csv = await r.text();</pre></details>
             </table>
             
             
-            <div><span class="chips-titulo">Respuesta 200 · text/csv · ejemplo</span><pre class="codigo">planta,metrica,valor,unidad,año,…</pre></div>
+            <div><span class="chips-titulo">Respuesta 200 · text/csv · ejemplo</span><pre class="codigo">Id reporte,Fecha,Id planta,Planta,Qué se midió,Valor,Unidad,Año,Es corrección,Corrige a</pre></div>
             <div class="ejemplos">
               <details open><summary>curl</summary><pre class="codigo">curl -H &quot;Authorization: Bearer $CUFLORA_KEY&quot; \
   &quot;https://cuflora.kawi.page/reports/measurements/export&quot; \
@@ -546,7 +546,7 @@ const csv = await r.text();</pre></details>
 
 <footer>
   <div class="wrap foot">
-    <span class="mono generada">Generada desde la rama master @2713650 · <a href="../../desarrolladores/openapi.json">openapi.json</a></span>
+    <span class="mono generada">Generada desde la rama master @9181db5 · <a href="../../desarrolladores/openapi.json">openapi.json</a></span>
     <span class="mono">CuFlora © 2026 · <a href="mailto:claudio.rodriguez4333@alumnos.udg.mx?subject=API%20CuFlora">Contacto</a></span>
   </div>
 </footer>

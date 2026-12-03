@@ -67,7 +67,7 @@
                 <tr><th scope="row">pageSize</th><td class="tipo">consulta · entero</td><td>Registros por página. Con llave, máximo 100.</td></tr>
               </tbody>
             </table>
-            
+            <div><span class="chips-titulo">Filtros · fi.&lt;campo&gt;_&lt;operador&gt;=valor</span><div class="chips"><code>zoneId</code></div></div>
             <div><span class="chips-titulo">Relaciones (includes) · in.&lt;relación&gt;=true</span><div class="chips"><code>placements</code><code>plants</code><code>zones</code><code>placement_points</code><code>polygons</code><code>children_zones</code></div></div>
             <div><span class="chips-titulo">Respuesta 200 · application/json · ejemplo</span><pre class="codigo">{
   &quot;data&quot;: [
@@ -235,7 +235,7 @@ const csv = await r.text();</pre></details>
         <details id="get-flora-maps-mapid-zones-zoneid-reports-export">
           <summary><span class="clave"><span class="metodo">GET</span></span><h3><span class="ruta">/flora-maps/{mapId}/zones/{zoneId}/reports/export</span><span class="res">Exportar los reportes de una zona</span></h3><span class="marcador" aria-hidden="true">+</span></summary>
           <div class="cuerpo">
-            <p>Los reportes de las plantas de una zona en un CSV.</p>
+            <p>Los reportes de las plantas de una zona en un CSV. Con llave no trae la columna Autor: la API pública no expone datos de personas.</p>
             <dl class="ficha">
               <dt>Tipo</dt><dd>Archivo CSV · 10 por hora por llave</dd>
               <dt>Permiso</dt><dd><code>reports:export</code></dd>
@@ -251,7 +251,7 @@ const csv = await r.text();</pre></details>
             </table>
             
             
-            <div><span class="chips-titulo">Respuesta 200 · text/csv · ejemplo</span><pre class="codigo">id,fecha,categoria,subtipo,planta,…</pre></div>
+            <div><span class="chips-titulo">Respuesta 200 · text/csv · ejemplo</span><pre class="codigo">Id reporte,Fecha,Id planta,Planta,Nombre científico,Zona,Categoría,Subtipo,Descripción,Responde a,Tipo de respuesta,Medición,Unidad,Imágenes</pre></div>
             <div class="ejemplos">
               <details open><summary>curl</summary><pre class="codigo">curl -H &quot;Authorization: Bearer $CUFLORA_KEY&quot; \
   &quot;https://cuflora.kawi.page/flora-maps/1/zones/2/reports/export&quot; \
@@ -277,7 +277,7 @@ const csv = await r.text();</pre></details>
 
 <footer>
   <div class="wrap foot">
-    <span class="mono generada">Generada desde la rama master @2713650 · <a href="../../desarrolladores/openapi.json">openapi.json</a></span>
+    <span class="mono generada">Generada desde la rama master @9181db5 · <a href="../../desarrolladores/openapi.json">openapi.json</a></span>
     <span class="mono">CuFlora © 2026 · <a href="mailto:claudio.rodriguez4333@alumnos.udg.mx?subject=API%20CuFlora">Contacto</a></span>
   </div>
 </footer>
