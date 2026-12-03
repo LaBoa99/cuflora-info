@@ -34,16 +34,16 @@
     <div class="wrap hero-int">
       <p class="migas mono"><a href="../">Desarrolladores</a> / Referencia</p>
       <h1>Referencia de la API</h1>
-      <p class="lead">27 operaciones en 5 grupos. Esta página se genera sola desde el código del gateway en cada cambio.</p>
+      <p class="lead">27 operaciones públicas en 5 grupos y 141 de la aplicación en 14 módulos. Esta página se genera sola desde el código del gateway.</p>
     </div>
   </div>
 
   <section class="panel">
     <div class="wrap sec-grid">
       <div>
-        <h2>Referencia</h2>
+        <h2>API pública</h2>
         <p class="intro">Todas las operaciones son de lectura y piden una llave de API, salvo las de imágenes. Servidor: <code>https://cuflora.kawi.page</code>.</p>
-        <p class="intro">Las demás operaciones las usa la app y piden una sesión: se enumeran en <a href="../aplicacion/">Operaciones de la aplicación</a>.</p>
+        <p class="intro">Las demás operaciones las usa la app y piden una sesión: se enumeran en <a href="#aplicacion">Operaciones de la aplicación</a>.</p>
       </div>
       <ul class="ref-lista">
           <li><a href="plantas.html"><div><strong>Plantas</strong><span>Los ejemplares registrados: listado, detalle, búsqueda y exportación.</span></div><span class="mono">4 operaciones</span></a></li>
@@ -52,6 +52,243 @@
           <li><a href="reportes.html"><div><strong>Reportes</strong><span>Observaciones de campo, sus categorías, mediciones y fotos.</span></div><span class="mono">10 operaciones</span></a></li>
           <li><a href="imagenes.html"><div><strong>Imágenes</strong><span>Archivos de fotos y ortofotos. No piden llave.</span></div><span class="mono">2 operaciones</span></a></li>
       </ul>
+    </div>
+  </section>
+  <section class="panel" id="aplicacion">
+    <div class="wrap sec-grid">
+      <div>
+        <h2>Operaciones de la aplicación</h2>
+        <p class="intro">Son las que usan la app móvil y el panel web. Piden una sesión iniciada y el permiso indicado; una llave de API no las abre. Se enumeran para mostrar el alcance completo de la API, no para usarlas desde otros programas: para eso están las operaciones públicas de arriba.</p>
+        <ul class="indice">
+          <li><a href="#autenticacion">Autenticación (10)</a></li>
+          <li><a href="#usuarios">Usuarios (15)</a></li>
+          <li><a href="#roles-y-permisos">Roles y permisos (6)</a></li>
+          <li><a href="#llaves-de-api">Llaves de API (5)</a></li>
+          <li><a href="#bitacora">Bitácora (2)</a></li>
+          <li><a href="#plantas">Plantas (10)</a></li>
+          <li><a href="#taxonomia">Taxonomía (21)</a></li>
+          <li><a href="#mapas">Mapas (16)</a></li>
+          <li><a href="#zonas">Zonas (3)</a></li>
+          <li><a href="#reportes">Reportes (29)</a></li>
+          <li><a href="#imagenes">Imágenes (2)</a></li>
+          <li><a href="#suscripciones">Suscripciones (12)</a></li>
+          <li><a href="#notificaciones">Notificaciones (6)</a></li>
+          <li><a href="#estado-del-servidor">Estado del servidor (4)</a></li>
+        </ul>
+      </div>
+      <div class="prosa">
+        <table class="params" id="autenticacion">
+          <caption>Autenticación · 10 operaciones. Registro, inicio y cierre de sesión, verificación del correo y recuperación de la contraseña.</caption>
+          <tbody>
+            <tr><th scope="row">GET /auth/captcha-config</th><td>Abierta</td></tr>
+            <tr><th scope="row">POST /auth/legal-acceptance</th><td>Sesión iniciada</td></tr>
+            <tr><th scope="row">POST /auth/refresh</th><td>Abierta</td></tr>
+            <tr><th scope="row">GET /auth/session</th><td>Sesión iniciada</td></tr>
+            <tr><th scope="row">POST /auth/sign-in</th><td>Abierta</td></tr>
+            <tr><th scope="row">POST /auth/sign-out</th><td>Abierta</td></tr>
+            <tr><th scope="row">POST /auth/sign-up</th><td>Abierta</td></tr>
+            <tr><th scope="row">GET /auth/signup-config</th><td>Abierta</td></tr>
+            <tr><th scope="row">GET /auth/verify</th><td>Sesión iniciada</td></tr>
+            <tr><th scope="row">GET /auth/verify-email</th><td>Abierta</td></tr>
+          </tbody>
+        </table>
+        <table class="params" id="usuarios">
+          <caption>Usuarios · 15 operaciones. Cuentas, perfil y dispositivos que reciben notificaciones.</caption>
+          <tbody>
+            <tr><th scope="row">GET /users</th><td>Permiso <code>users:read</code></td></tr>
+            <tr><th scope="row">POST /users</th><td>Abierta</td></tr>
+            <tr><th scope="row">GET /users/{id}</th><td>Permiso <code>users:read</code></td></tr>
+            <tr><th scope="row">PATCH /users/{id}</th><td>Permiso <code>users:update</code></td></tr>
+            <tr><th scope="row">DELETE /users/{id}</th><td>Permiso <code>users:delete</code></td></tr>
+            <tr><th scope="row">GET /users/{id}/name</th><td>Sesión iniciada</td></tr>
+            <tr><th scope="row">POST /users/{userId}/ban</th><td>Permiso <code>users:ban</code></td></tr>
+            <tr><th scope="row">GET /users/{userId}/permissions</th><td>Permiso <code>user-permissions:read</code></td></tr>
+            <tr><th scope="row">POST /users/{userId}/permissions/{permissionId}</th><td>Permiso <code>user-permissions:update</code></td></tr>
+            <tr><th scope="row">PATCH /users/{userId}/permissions/{permissionId}</th><td>Permiso <code>user-permissions:update</code></td></tr>
+            <tr><th scope="row">DELETE /users/{userId}/permissions/{permissionId}</th><td>Permiso <code>user-permissions:update</code></td></tr>
+            <tr><th scope="row">PUT /users/{userId}/role</th><td>Permiso <code>user-permissions:update</code></td></tr>
+            <tr><th scope="row">POST /users/{userId}/unban</th><td>Permiso <code>users:ban</code></td></tr>
+            <tr><th scope="row">POST /users/append-user-device</th><td>Sesión iniciada</td></tr>
+            <tr><th scope="row">DELETE /users/devices/{deviceId}</th><td>Sesión iniciada</td></tr>
+          </tbody>
+        </table>
+        <table class="params" id="roles-y-permisos">
+          <caption>Roles y permisos · 6 operaciones. Plantillas de permisos por rol y ajustes por cuenta.</caption>
+          <tbody>
+            <tr><th scope="row">GET /permissions</th><td>Permiso <code>permissions:read</code></td></tr>
+            <tr><th scope="row">GET /roles</th><td>Permiso <code>roles:read</code></td></tr>
+            <tr><th scope="row">POST /roles</th><td>Permiso <code>roles:create</code></td></tr>
+            <tr><th scope="row">GET /roles/{id}</th><td>Permiso <code>roles:read</code></td></tr>
+            <tr><th scope="row">PUT /roles/{id}</th><td>Permiso <code>roles:update</code></td></tr>
+            <tr><th scope="row">DELETE /roles/{id}</th><td>Permiso <code>roles:delete</code></td></tr>
+          </tbody>
+        </table>
+        <table class="params" id="llaves-de-api">
+          <caption>Llaves de API · 5 operaciones. Crear, consultar y revocar las llaves con las que se usa la API pública.</caption>
+          <tbody>
+            <tr><th scope="row">GET /api-keys</th><td>Permiso <code>api-keys:read</code></td></tr>
+            <tr><th scope="row">POST /api-keys</th><td>Permiso <code>api-keys:create</code></td></tr>
+            <tr><th scope="row">DELETE /api-keys/{id}</th><td>Permiso <code>api-keys:delete</code></td></tr>
+            <tr><th scope="row">DELETE /api-keys/{id}/any</th><td>Permiso <code>api-keys:manage</code></td></tr>
+            <tr><th scope="row">GET /api-keys/all</th><td>Permiso <code>api-keys:manage</code></td></tr>
+          </tbody>
+        </table>
+        <table class="params" id="bitacora">
+          <caption>Bitácora · 2 operaciones. Registro de accesos y cambios, solo para administración.</caption>
+          <tbody>
+            <tr><th scope="row">GET /audit</th><td>Permiso <code>audit:read</code></td></tr>
+            <tr><th scope="row">GET /audit/resources</th><td>Permiso <code>audit:read</code></td></tr>
+          </tbody>
+        </table>
+        <table class="params" id="plantas">
+          <caption>Plantas · 10 operaciones. Alta, edición y baja de ejemplares; etiquetas QR.</caption>
+          <tbody>
+            <tr><th scope="row">POST /plants</th><td>Permiso <code>plants:create</code></td></tr>
+            <tr><th scope="row">PUT /plants/{id}</th><td>Permiso <code>plants:update</code></td></tr>
+            <tr><th scope="row">DELETE /plants/{id}</th><td>Permiso <code>plants:delete</code></td></tr>
+            <tr><th scope="row">POST /plants/{id}/images</th><td>Permiso <code>plants:update</code></td></tr>
+            <tr><th scope="row">GET /plants/{id}/subscribers</th><td>Permiso <code>plants:read</code></td></tr>
+            <tr><th scope="row">GET /plants/{id}/subscribers/count</th><td>Permiso <code>plants:read</code></td></tr>
+            <tr><th scope="row">POST /plants/{id}/tree</th><td>Permiso <code>plants:update</code></td></tr>
+            <tr><th scope="row">GET /plants/exists</th><td>Permiso <code>plants:read</code></td></tr>
+            <tr><th scope="row">GET /plants/exists/{id}</th><td>Permiso <code>plants:read</code></td></tr>
+            <tr><th scope="row">GET /plants/options</th><td>Permiso <code>plants:read</code> · también visitante sin cuenta, si el servidor lo permite</td></tr>
+          </tbody>
+        </table>
+        <table class="params" id="taxonomia">
+          <caption>Taxonomía · 21 operaciones. Alta, edición y baja de familias, géneros y especies.</caption>
+          <tbody>
+            <tr><th scope="row">POST /family</th><td>Permiso <code>family:create</code></td></tr>
+            <tr><th scope="row">PUT /family/{id}</th><td>Permiso <code>family:update</code></td></tr>
+            <tr><th scope="row">DELETE /family/{id}</th><td>Permiso <code>family:delete</code></td></tr>
+            <tr><th scope="row">GET /family/exists</th><td>Permiso <code>family:read</code></td></tr>
+            <tr><th scope="row">GET /family/exists/{id}</th><td>Permiso <code>family:read</code></td></tr>
+            <tr><th scope="row">GET /family/options</th><td>Permiso <code>family:read</code> · también visitante sin cuenta, si el servidor lo permite</td></tr>
+            <tr><th scope="row">GET /family/search</th><td>Permiso <code>family:read</code> · también visitante sin cuenta, si el servidor lo permite</td></tr>
+            <tr><th scope="row">POST /genus</th><td>Permiso <code>genus:create</code></td></tr>
+            <tr><th scope="row">PUT /genus/{id}</th><td>Permiso <code>genus:update</code></td></tr>
+            <tr><th scope="row">DELETE /genus/{id}</th><td>Permiso <code>genus:delete</code></td></tr>
+            <tr><th scope="row">GET /genus/exists</th><td>Permiso <code>genus:read</code></td></tr>
+            <tr><th scope="row">GET /genus/exists/{id}</th><td>Permiso <code>genus:read</code></td></tr>
+            <tr><th scope="row">GET /genus/options</th><td>Permiso <code>genus:read</code> · también visitante sin cuenta, si el servidor lo permite</td></tr>
+            <tr><th scope="row">GET /genus/search</th><td>Permiso <code>genus:read</code> · también visitante sin cuenta, si el servidor lo permite</td></tr>
+            <tr><th scope="row">POST /species</th><td>Permiso <code>species:create</code></td></tr>
+            <tr><th scope="row">PUT /species/{id}</th><td>Permiso <code>species:update</code></td></tr>
+            <tr><th scope="row">DELETE /species/{id}</th><td>Permiso <code>species:delete</code></td></tr>
+            <tr><th scope="row">GET /species/exists</th><td>Permiso <code>species:read</code></td></tr>
+            <tr><th scope="row">GET /species/exists/{id}</th><td>Permiso <code>species:read</code></td></tr>
+            <tr><th scope="row">GET /species/options</th><td>Permiso <code>species:read</code> · también visitante sin cuenta, si el servidor lo permite</td></tr>
+            <tr><th scope="row">GET /species/search</th><td>Permiso <code>species:read</code> · también visitante sin cuenta, si el servidor lo permite</td></tr>
+          </tbody>
+        </table>
+        <table class="params" id="mapas">
+          <caption>Mapas · 16 operaciones. Mapas de flora, ortofotos, importación desde QGIS y ubicación de los ejemplares.</caption>
+          <tbody>
+            <tr><th scope="row">POST /flora-maps</th><td>Permiso <code>flora-maps:create</code></td></tr>
+            <tr><th scope="row">PUT /flora-maps/{id}</th><td>Permiso <code>flora-maps:update</code></td></tr>
+            <tr><th scope="row">DELETE /flora-maps/{id}</th><td>Permiso <code>flora-maps:delete</code></td></tr>
+            <tr><th scope="row">POST /flora-maps/{id}/images</th><td>Permiso <code>flora-maps:update</code></td></tr>
+            <tr><th scope="row">GET /flora-maps/{id}/placements/{placementId}</th><td>Permiso <code>flora-maps:read</code></td></tr>
+            <tr><th scope="row">GET /flora-maps/{id}/subscribers</th><td>Permiso <code>flora-maps:read</code></td></tr>
+            <tr><th scope="row">GET /flora-maps/{id}/subscribers/count</th><td>Permiso <code>flora-maps:read</code></td></tr>
+            <tr><th scope="row">POST /flora-maps/{mapId}/zones/{zoneId}/detail-map</th><td>Permiso <code>flora-maps:create</code></td></tr>
+            <tr><th scope="row">PUT /flora-maps/{mapId}/zones/{zoneId}/detail-map</th><td>Permiso <code>flora-maps:update</code></td></tr>
+            <tr><th scope="row">DELETE /flora-maps/{mapId}/zones/{zoneId}/detail-map</th><td>Permiso <code>flora-maps:delete</code></td></tr>
+            <tr><th scope="row">POST /flora-maps/{mapId}/zones/{zoneId}/import-qgis</th><td>Permiso <code>flora-maps:update</code></td></tr>
+            <tr><th scope="row">GET /flora-maps/exists</th><td>Permiso <code>flora-maps:read</code></td></tr>
+            <tr><th scope="row">GET /flora-maps/exists/{id}</th><td>Permiso <code>flora-maps:read</code></td></tr>
+            <tr><th scope="row">POST /flora-maps/import-qgis</th><td>Permiso <code>flora-maps:create</code></td></tr>
+            <tr><th scope="row">GET /flora-maps/options</th><td>Permiso <code>flora-maps:read</code></td></tr>
+            <tr><th scope="row">GET /flora-maps/search</th><td>Permiso <code>flora-maps:read</code></td></tr>
+          </tbody>
+        </table>
+        <table class="params" id="zonas">
+          <caption>Zonas · 3 operaciones. Zonas dentro de un mapa y su mapa de detalle.</caption>
+          <tbody>
+            <tr><th scope="row">GET /zones</th><td>Permiso <code>zones:read</code></td></tr>
+            <tr><th scope="row">GET /zones/{id}/subscribers</th><td>Permiso <code>zones:read</code></td></tr>
+            <tr><th scope="row">GET /zones/{id}/subscribers/count</th><td>Permiso <code>zones:read</code></td></tr>
+          </tbody>
+        </table>
+        <table class="params" id="reportes">
+          <caption>Reportes · 29 operaciones. Observaciones de campo, sus categorías, mediciones y fotos: alta, respuesta y edición.</caption>
+          <tbody>
+            <tr><th scope="row">POST /report-categories</th><td>Permiso <code>report-categories:create</code></td></tr>
+            <tr><th scope="row">PUT /report-categories/{id}</th><td>Permiso <code>report-categories:update</code> <code>report-categories:delete</code></td></tr>
+            <tr><th scope="row">DELETE /report-categories/{id}</th><td>Permiso <code>report-categories:delete</code></td></tr>
+            <tr><th scope="row">GET /report-categories/exists</th><td>Permiso <code>report-categories:read</code></td></tr>
+            <tr><th scope="row">GET /report-categories/exists/{id}</th><td>Permiso <code>report-categories:read</code></td></tr>
+            <tr><th scope="row">GET /report-categories/options</th><td>Permiso <code>report-categories:read</code></td></tr>
+            <tr><th scope="row">GET /report-categories/search</th><td>Permiso <code>report-categories:read</code></td></tr>
+            <tr><th scope="row">POST /report-images</th><td>Permiso <code>report-images:create</code></td></tr>
+            <tr><th scope="row">PUT /report-images/{id}</th><td>Permiso <code>report-images:update</code></td></tr>
+            <tr><th scope="row">DELETE /report-images/{id}</th><td>Permiso <code>report-images:delete</code></td></tr>
+            <tr><th scope="row">GET /report-images/exists</th><td>Permiso <code>report-images:read</code></td></tr>
+            <tr><th scope="row">GET /report-images/exists/{id}</th><td>Permiso <code>report-images:read</code></td></tr>
+            <tr><th scope="row">GET /report-images/options</th><td>Permiso <code>report-images:read</code></td></tr>
+            <tr><th scope="row">GET /report-images/search</th><td>Permiso <code>report-images:read</code></td></tr>
+            <tr><th scope="row">POST /report-measurements</th><td>Permiso <code>report-measurements:create</code></td></tr>
+            <tr><th scope="row">PUT /report-measurements/{id}</th><td>Permiso <code>report-measurements:update</code></td></tr>
+            <tr><th scope="row">DELETE /report-measurements/{id}</th><td>Permiso <code>report-measurements:delete</code></td></tr>
+            <tr><th scope="row">GET /report-measurements/exists</th><td>Permiso <code>report-measurements:read</code></td></tr>
+            <tr><th scope="row">GET /report-measurements/exists/{id}</th><td>Permiso <code>report-measurements:read</code></td></tr>
+            <tr><th scope="row">GET /report-measurements/options</th><td>Permiso <code>report-measurements:read</code></td></tr>
+            <tr><th scope="row">GET /report-measurements/search</th><td>Permiso <code>report-measurements:read</code></td></tr>
+            <tr><th scope="row">POST /reports</th><td>Permiso <code>reports:create</code></td></tr>
+            <tr><th scope="row">PUT /reports/{id}</th><td>Permiso <code>reports:update</code></td></tr>
+            <tr><th scope="row">DELETE /reports/{id}</th><td>Permiso <code>reports:delete</code></td></tr>
+            <tr><th scope="row">GET /reports/exists</th><td>Permiso <code>reports:read</code></td></tr>
+            <tr><th scope="row">GET /reports/exists/{id}</th><td>Permiso <code>reports:read</code></td></tr>
+            <tr><th scope="row">GET /reports/options</th><td>Permiso <code>reports:read</code></td></tr>
+            <tr><th scope="row">GET /reports/search</th><td>Permiso <code>reports:read</code></td></tr>
+            <tr><th scope="row">GET /reports/subscribed</th><td>Permiso <code>reports:read</code></td></tr>
+          </tbody>
+        </table>
+        <table class="params" id="imagenes">
+          <caption>Imágenes · 2 operaciones. Subida de fotos y ortofotos, y quién subió cada una.</caption>
+          <tbody>
+            <tr><th scope="row">POST /images</th><td>Permiso <code>images:create</code></td></tr>
+            <tr><th scope="row">GET /images/info</th><td>Sesión iniciada</td></tr>
+          </tbody>
+        </table>
+        <table class="params" id="suscripciones">
+          <caption>Suscripciones · 12 operaciones. Seguir un ejemplar, una zona o un mapa para recibir avisos.</caption>
+          <tbody>
+            <tr><th scope="row">GET /subscriptions</th><td>Permiso <code>subscriptions:read</code></td></tr>
+            <tr><th scope="row">POST /subscriptions</th><td>Permiso <code>subscriptions:create</code></td></tr>
+            <tr><th scope="row">GET /subscriptions/{id}</th><td>Permiso <code>subscriptions:read</code></td></tr>
+            <tr><th scope="row">PUT /subscriptions/{id}</th><td>Permiso <code>subscriptions:update</code></td></tr>
+            <tr><th scope="row">DELETE /subscriptions/{id}</th><td>Permiso <code>subscriptions:delete</code></td></tr>
+            <tr><th scope="row">DELETE /subscriptions/{type}/{targetId}</th><td>Permiso <code>subscriptions:delete</code></td></tr>
+            <tr><th scope="row">GET /subscriptions/exists</th><td>Permiso <code>subscriptions:read</code></td></tr>
+            <tr><th scope="row">GET /subscriptions/exists/{id}</th><td>Permiso <code>subscriptions:read</code></td></tr>
+            <tr><th scope="row">POST /subscriptions/is-subscriber</th><td>Permiso <code>subscriptions:read</code></td></tr>
+            <tr><th scope="row">GET /subscriptions/mine</th><td>Permiso <code>subscriptions:read</code></td></tr>
+            <tr><th scope="row">GET /subscriptions/options</th><td>Permiso <code>subscriptions:read</code></td></tr>
+            <tr><th scope="row">GET /subscriptions/search</th><td>Permiso <code>subscriptions:read</code></td></tr>
+          </tbody>
+        </table>
+        <table class="params" id="notificaciones">
+          <caption>Notificaciones · 6 operaciones. Avisos recibidos y su estado de lectura.</caption>
+          <tbody>
+            <tr><th scope="row">DELETE /notifications/{id}</th><td>Sesión iniciada</td></tr>
+            <tr><th scope="row">PATCH /notifications/{id}/archive</th><td>Sesión iniciada</td></tr>
+            <tr><th scope="row">PATCH /notifications/{id}/read</th><td>Sesión iniciada</td></tr>
+            <tr><th scope="row">PATCH /notifications/{id}/unarchive</th><td>Sesión iniciada</td></tr>
+            <tr><th scope="row">GET /notifications/mine</th><td>Sesión iniciada</td></tr>
+            <tr><th scope="row">GET /notifications/unread-count</th><td>Sesión iniciada</td></tr>
+          </tbody>
+        </table>
+        <table class="params" id="estado-del-servidor">
+          <caption>Estado del servidor · 4 operaciones. Si el servidor responde y qué módulos tiene encendidos.</caption>
+          <tbody>
+            <tr><th scope="row">GET /</th><td>Abierta</td></tr>
+            <tr><th scope="row">GET /features</th><td>Abierta</td></tr>
+            <tr><th scope="row">GET /health</th><td>Abierta</td></tr>
+            <tr><th scope="row">GET /status</th><td>Abierta</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 </main>

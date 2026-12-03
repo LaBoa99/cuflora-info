@@ -8,9 +8,10 @@
  * Entrada:  desarrolladores/openapi.json   (lo exporta el CI del backend)
  * Salida:   desarrolladores/referencia/index.html y una página por etiqueta
  *
- * Con --completa (docs/contratos/openapi.json del monorepo) escribe además
- * desarrolladores/aplicacion/index.html: solo enumera por módulo las operaciones
- * que no son públicas (método, ruta y acceso). El OpenAPI completo no se copia al sitio.
+ * Con --completa (docs/contratos/openapi.json del monorepo) el índice de la
+ * referencia agrega la sección "Operaciones de la aplicación": enumera por módulo
+ * las que no son públicas (método, ruta y acceso). El OpenAPI completo no se copia
+ * al sitio. Sin --completa, el índice sale sin esa sección.
  *
  * Sin dependencias: HTML estático con el CSS del portal (assets/estilos.css y
  * assets/desarrolladores.css). Funciona sin JavaScript.
@@ -30,7 +31,6 @@ const arg = (nombre) => {
 };
 const commit = (arg('--commit') ?? process.env.GITHUB_SHA ?? 'local').slice(0, 7);
 const COMPLETA = arg('--completa');
-const SALIDA_APP = join(RAIZ, 'desarrolladores', 'aplicacion');
 
 /** Orden y textos de cada etiqueta. Una etiqueta nueva en el OpenAPI sale al final. */
 const ETIQUETAS = {
@@ -256,7 +256,7 @@ function paginaEtiqueta(etiqueta, ops) {
     });
 }
 
-function paginaIndice(grupos, doc) {
+function paginaIndice(grupos, doc, app) {
     const total = grupos.reduce((n, [, ops]) => n + ops.length, 0);
     const filas = grupos.map(([etiqueta, ops]) => `
           <li><a href="${slugDe(etiqueta)}.html"><div><strong>${esc(etiqueta)}</strong><span>${esc(ETIQUETAS[etiqueta]?.intro ?? '')}</span></div><span class="mono">${ops.length} ${ops.length === 1 ? 'operación' : 'operaciones'}</span></a></li>`).join('');
@@ -264,14 +264,14 @@ function paginaIndice(grupos, doc) {
   <section class="panel">
     <div class="wrap sec-grid">
       <div>
-        <h2>Referencia</h2>
+        <h2>API pública</h2>
         <p class="intro">Todas las operaciones son de lectura y piden una llave de API, salvo las de imágenes. Servidor: <code>${esc(doc.servers?.[0]?.url ?? BASE)}</code>.</p>
-        <p class="intro">Las demás operaciones las usa la app y piden una sesión: se enumeran en <a href="../aplicacion/">Operaciones de la aplicación</a>.</p>
+${app ? `        <p class="intro">Las demás operaciones las usa la app y piden una sesión: se enumeran en <a href="#aplicacion">Operaciones de la aplicación</a>.</p>` : ''}
       </div>
       <ul class="ref-lista">${filas}
       </ul>
     </div>
-  </section>`;
+  </section>${app?.html ?? ''}`;
     return plantilla({
         titulo: 'Referencia · API de CuFlora',
         descripcion: 'Referencia de la API pública de solo lectura de CuFlora, generada desde el código.',
@@ -279,7 +279,7 @@ function paginaIndice(grupos, doc) {
         actual: 'referencia',
         migas: '<a href="../">Desarrolladores</a> / Referencia',
         h1: 'Referencia de la API',
-        lead: esc(`${total} operaciones en ${grupos.length} grupos. Esta página se genera sola desde el código del gateway en cada cambio.`),
+        lead: esc(`${total} operaciones públicas en ${grupos.length} grupos${app ? ` y ${app.total} de la aplicación en ${app.modulos} módulos` : ''}. Esta página se genera sola desde el código del gateway.`),
         cuerpo,
     });
 }
@@ -309,7 +309,7 @@ function acceso(op) {
     return op['x-visitante'] ? `${base} · también visitante sin cuenta, si el servidor lo permite` : base;
 }
 
-function paginaAplicacion(completa) {
+function seccionAplicacion(completa) {
     const modulo = new Map(MODULOS.flatMap(([nombre, etiquetas]) => etiquetas.map((e) => [e, nombre])));
     const grupos = new Map(MODULOS.map(([nombre]) => [nombre, []]));
     const metodos = ['get', 'post', 'put', 'patch', 'delete'];
@@ -334,12 +334,12 @@ function paginaAplicacion(completa) {
           </tbody>
         </table>`).join('');
     const indice = llenos.map(([nombre, ops]) => `<li><a href="#${slugDe(nombre)}">${esc(nombre)} (${ops.length})</a></li>`).join('\n          ');
-    const cuerpo = `
-  <section class="panel">
+    const html = `
+  <section class="panel" id="aplicacion">
     <div class="wrap sec-grid">
       <div>
         <h2>Operaciones de la aplicación</h2>
-        <p class="intro">Son las que usan la app móvil y el panel web. Piden una sesión iniciada y el permiso indicado; una llave de API no las abre. Se enumeran para mostrar el alcance completo de la API, no para usarlas desde otros programas: para eso está la <a href="../referencia/">API pública</a>.</p>
+        <p class="intro">Son las que usan la app móvil y el panel web. Piden una sesión iniciada y el permiso indicado; una llave de API no las abre. Se enumeran para mostrar el alcance completo de la API, no para usarlas desde otros programas: para eso están las operaciones públicas de arriba.</p>
         <ul class="indice">
           ${indice}
         </ul>
@@ -348,16 +348,7 @@ function paginaAplicacion(completa) {
       </div>
     </div>
   </section>`;
-    return plantilla({
-        titulo: 'Operaciones de la aplicación · API de CuFlora',
-        descripcion: 'Resumen por módulo de las operaciones de la API de CuFlora que usa la aplicación y que piden sesión.',
-        raiz: '../../',
-        actual: 'referencia',
-        migas: '<a href="../">Desarrolladores</a> / <a href="../referencia/">Referencia</a> / Operaciones de la aplicación',
-        h1: 'Operaciones de la aplicación',
-        lead: esc(`${total} operaciones en ${llenos.length} módulos, además de las ${Object.values(completa.paths ?? {}).reduce((n, item) => n + metodos.filter((m) => item[m]?.['x-publica']).length, 0)} de la API pública.`),
-        cuerpo,
-    });
+    return { html, total, modulos: llenos.length };
 }
 
 const doc = JSON.parse(readFileSync(ENTRADA, 'utf8'));
@@ -366,15 +357,10 @@ const grupos = agrupar(doc);
 // Se regenera todo: una etiqueta que desaparece no deja una página huérfana.
 rmSync(SALIDA, { recursive: true, force: true });
 mkdirSync(SALIDA, { recursive: true });
-writeFileSync(join(SALIDA, 'index.html'), paginaIndice(grupos, doc));
+const app = COMPLETA ? seccionAplicacion(JSON.parse(readFileSync(COMPLETA, 'utf8'))) : null;
+writeFileSync(join(SALIDA, 'index.html'), paginaIndice(grupos, doc, app));
 for (const [etiqueta, ops] of grupos) {
     writeFileSync(join(SALIDA, `${slugDe(etiqueta)}.html`), paginaEtiqueta(etiqueta, ops));
 }
 console.log(`✓ ${grupos.length} páginas de referencia (${grupos.reduce((n, [, o]) => n + o.length, 0)} operaciones) en ${SALIDA}: ${readdirSync(SALIDA).join(', ')}`);
 
-if (COMPLETA) {
-    const completa = JSON.parse(readFileSync(COMPLETA, 'utf8'));
-    mkdirSync(SALIDA_APP, { recursive: true });
-    writeFileSync(join(SALIDA_APP, 'index.html'), paginaAplicacion(completa));
-    console.log(`✓ Operaciones de la aplicación en ${SALIDA_APP}`);
-}
