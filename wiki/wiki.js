@@ -94,6 +94,10 @@ document.querySelector('.buscador').addEventListener('submit', e => {
   location.hash = `#/buscar?q=${encodeURIComponent(document.getElementById('q').value)}`;
 });
 
+// Sin JS, el buscador de la portada llega como wiki/?q=…: se convierte en la ruta de búsqueda.
+const qInicial = new URLSearchParams(location.search).get('q');
+if (qInicial && !location.hash) history.replaceState(null, '', `./#/buscar?q=${encodeURIComponent(qInicial)}`);
+
 fetch('datos/catalogo.json')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(datos => {

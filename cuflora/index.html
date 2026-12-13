@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CuFlora · la app del Jardín Etnobiológico de Jalisco</title>
+<meta name="description" content="CuFlora es la app para Android con la que el Jardín Etnobiológico de Jalisco registra cada planta: su especie, su lugar sobre la ortofoto de dron y su historial.">
+<meta name="theme-color" content="#A6F750">
+<link rel="canonical" href="https://info.cuflora.kawi.page/cuflora/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Jardín Etnobiológico de Jalisco">
+<meta property="og:title" content="CuFlora · la app del Jardín Etnobiológico de Jalisco">
+<meta property="og:description" content="Colecciones vivas de la región Valles y Sierra Occidental, ubicadas y con historial en CuFlora.">
+<meta property="og:url" content="https://info.cuflora.kawi.page/cuflora/">
+<meta property="og:image" content="https://info.cuflora.kawi.page/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/jej/jej.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilos.css">
+</head>
+<body>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="marca" href="./"><img src="../assets/cuflora.svg" alt="" width="30" height="30"><span>CuFlora</span></a>
+    <div class="nav-der">
+      <nav class="nav-links" aria-label="Secciones">
+        <a href="../">← El jardín</a>
+        <a href="#la-app">La app</a>
+        <a href="#que-es">Cómo funciona</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="../desarrolladores/">Desarrolladores</a>
+      </nav>
+      <a class="btn-nav" href="#descarga">Descargar APK</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero hero-ficha" id="cuflora">
+    <div class="hero-texto">
+      <p class="sello"><img src="../assets/cuflora.svg" alt="" width="96" height="96"><span class="nombre">CuFlora</span></p>
+      <p class="de-jej">La app del <a href="../">Jardín Etnobiológico de Jalisco</a></p>
+      <h1>El inventario vivo del jardín</h1>
+      <p class="lead">Cada planta del jardín con su especie, su lugar exacto sobre la ortofoto de dron y su historia, en tu teléfono.</p>
+      <div class="hero-cta">
+        <a class="btn" href="https://github.com/LaBoa99/cuflora-info/releases/latest/download/cuflora.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Descargar para Android</a>
+        <a class="btn sec" href="#la-app">Ver la app</a>
+      </div>
+      <p class="hero-meta mono">APK v1.2.5 · 56 MB · Android 7 o superior</p>
+    </div>
+    <div class="hero-ejemplar" aria-hidden="true">
+      <div class="campo" id="campo">
+        <div class="orto">
+          <div class="lienzo">
+            <img src="../assets/ortofoto-jardin-2560.webp" srcset="../assets/ortofoto-jardin-1280.webp 1280w, ../assets/ortofoto-jardin-2560.webp 2560w" sizes="(max-width: 48rem) 200vw, 100vw" alt="" width="2560" height="1445" fetchpriority="high">
+          <i style="--x:60.26%;--y:30.88%"></i>
+          <i style="--x:63.81%;--y:32.17%"></i>
+          <i style="--x:68.07%;--y:36.12%"></i>
+          <i style="--x:69.51%;--y:42.76%"></i>
+          <i style="--x:71.65%;--y:45.41%"></i>
+          <i style="--x:72.37%;--y:48.06%"></i>
+          <i style="--x:66.71%;--y:52.13%"></i>
+          <i style="--x:64.58%;--y:50.82%"></i>
+          <i style="--x:63.16%;--y:49.51%"></i>
+          <i style="--x:61.74%;--y:48.19%"></i>
+          <i style="--x:59.62%;--y:49.55%"></i>
+          <i style="--x:58.93%;--y:54.89%"></i>
+          <i style="--x:57.51%;--y:56.23%"></i>
+          <i style="--x:56.83%;--y:62.9%"></i>
+          <i style="--x:55.42%;--y:65.58%"></i>
+          <i style="--x:58.98%;--y:70.87%"></i>
+          <i style="--x:60.4%;--y:70.86%"></i>
+          <i style="--x:66.8%;--y:76.12%"></i>
+          <i style="--x:68.88%;--y:64.1%"></i>
+          <i style="--x:68.17%;--y:62.77%"></i>
+          <i style="--x:72.43%;--y:65.4%"></i>
+          <i style="--x:74.59%;--y:76.03%"></i>
+          <i style="--x:63.88%;--y:53.49%"></i>
+          <i style="--x:61.0%;--y:41.54%"></i>
+          <i style="--x:58.87%;--y:40.22%"></i>
+            <span class="mira"></span>
+          </div>
+        </div>
+      </div>
+      <div class="ficha">
+        <b>Agave lophantha</b>
+        <dl><dt>Zona</dt><dd>Jardín de Agaves, CUValles</dd><dt>Coordenadas</dt><dd>20.540420, −103.965750</dd><dt>Historial</dt><dd>Reportes de campo en línea de tiempo</dd></dl>
+        <p>850 ejemplares del levantamiento de campo, sobre la ortofoto de dron del 17 nov 2026</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="la-app" style="background: var(--lima)">
+    <div class="wrap">
+      <div class="carr-cab">
+        <h2>Así se ve en el teléfono</h2>
+        <div class="carr-ctrl">
+          <button type="button" class="carr-btn" data-dir="-1" aria-label="Pantalla anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+          <span class="carr-cuenta" aria-live="polite">1 / 4</span>
+          <button type="button" class="carr-btn" data-dir="1" aria-label="Pantalla siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="carrusel" tabindex="0" aria-roledescription="carrusel" aria-label="Pantallas de la app">
+        <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="1 de 4: Mapa">
+          <div>
+            <h3>Mapa</h3>
+            <ul class="acciones">
+          <li>Ver cada ejemplar sobre la ortofoto de dron del jardín</li>
+          <li>Tocar un punto para abrir su ficha</li>
+          <li>Ver tu ubicación GPS con su círculo de precisión</li>
+        </ul>
+          </div>
+          <div class="tel"><img src="../assets/capturas/mapa.webp" alt="Mapa con la ortofoto del Jardín de Agaves y un punto por ejemplar" width="610" height="1356" loading="lazy"></div>
+        </div>
+        <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="2 de 4: Ficha del ejemplar">
+          <div>
+            <h3>Ficha del ejemplar</h3>
+            <ul class="acciones">
+          <li>Consultar su familia, género y especie</li>
+          <li>Revisar su origen, condición y fecha de plantación</li>
+          <li>Ver sus fotos con quién las tomó y cuándo</li>
+        </ul>
+          </div>
+          <div class="tel"><img src="../assets/capturas/ficha.webp" alt="Ficha de un agave con taxonomía, datos biológicos y ubicación" width="610" height="1356" loading="lazy"></div>
+        </div>
+        <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="3 de 4: Reportes de campo">
+          <div>
+            <h3>Reportes de campo</h3>
+            <ul class="acciones">
+          <li>Levantar un reporte con fotos, mediciones y la lectura GPS</li>
+          <li>Ver todos los reportes o solo los de lo que sigues</li>
+          <li>Corregir una medición sin borrar la original</li>
+        </ul>
+          </div>
+          <div class="tel"><img src="../assets/capturas/reporte.webp" alt="Detalle de un reporte de estado vital con autor y fecha" width="610" height="1356" loading="lazy"></div>
+        </div>
+        <div class="diapo" role="group" aria-roledescription="diapositiva" aria-label="4 de 4: Evolución">
+          <div>
+            <h3>Evolución</h3>
+            <ul class="acciones">
+          <li>Ver su última medición y cuánto cambió</li>
+          <li>Seguir la gráfica de todas sus mediciones</li>
+          <li>Medir la altura de un árbol con la cámara del teléfono</li>
+        </ul>
+          </div>
+          <div class="tel"><img src="../assets/capturas/evolucion.webp" alt="Gráfica de la evolución de la altura de un agave" width="610" height="1356" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="que-es">
+    <div class="wrap sec-grid">
+      <div>
+        <h2>Trazabilidad para una colección viva</h2>
+        <p class="intro">Un jardín etnobiológico no es un catálogo estático: sus ejemplares crecen, enferman y cambian. CuFlora articula los tres planos que exige seguirles el rastro. Caso de estudio: el Jardín Etnobiológico de Jalisco, CUValles (UdeG).</p>
+      </div>
+      <dl class="defs">
+        <div>
+          <dt>Identidad taxonómica</dt>
+          <dd>La taxonomía se organiza como jerarquía —familia, género, especie— y de cada especie dependen los ejemplares concretos, con nombre científico, común, descripción e imágenes.</dd>
+        </div>
+        <div>
+          <dt>Posición geográfica</dt>
+          <dd>Cada ejemplar se ubica dentro de una zona, y las zonas dentro de un mapa de flora, con georreferenciación de bajo costo independiente de servicios cartográficos comerciales.</dd>
+        </div>
+        <div>
+          <dt>Evolución temporal</dt>
+          <dd>Los reportes de campo —encadenados entre sí— registran el historial de cada ejemplar en el tiempo: mediciones fechadas, intervenciones y aparición de plagas.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="panel" id="caracteristicas">
+    <div class="wrap sec-grid">
+      <div>
+        <h2>Lo que hay detrás</h2>
+        <p class="intro">Lo que no se ve en la pantalla y hace que los datos sean confiables.</p>
+      </div>
+      <dl class="defs">
+        <div>
+          <dt>Georreferenciación propia</dt>
+          <dd>Sin ArcGIS ni Google Maps: un modelo matemático propio, que corre en el backend, lleva cada punto de la ortofoto a latitud y longitud, y las lecturas GPS de campo lo contrastan.</dd>
+        </div>
+        <div>
+          <dt>Exportación a CSV</dt>
+          <dd>Plantas, reportes y catálogos se exportan con los mismos filtros de la app —fecha, mapa, taxón— para analizarlos en una hoja de cálculo o en R.</dd>
+        </div>
+        <div>
+          <dt>Roles, permisos y bitácora</dt>
+          <dd>Roles de administración, investigación y consulta, con permisos que se ajustan por persona desde el panel web de administración. Los cambios y los accesos (con su IP) quedan en bitácora, las sesiones se pueden revocar y los respaldos de la base son automáticos. El registro exige correo institucional y bloquea bots.</dd>
+        </div>
+        <div>
+          <dt>Notificaciones</dt>
+          <dd>Sigue un ejemplar, una zona o un mapa completo y recibe avisos push, encolados para entrega asíncrona y tolerante a fallos.</dd>
+        </div>
+        <div>
+          <dt>Cliente ligero</dt>
+          <dd>La app solo captura la observación —texto, foto y lectura GPS—; la lógica, la validación y el procesamiento viven en el backend. La ortofoto se ajusta a la memoria de cada teléfono y se guarda para usarla en campo.</dd>
+        </div>
+        <div>
+          <dt>Para cualquier jardín</dt>
+          <dd>Otro jardín puede montar su propio servidor y encender solo los módulos que necesita; la app se conecta a él eligiendo el servidor al iniciar sesión, sin recompilar.</dd>
+        </div>
+        <div>
+          <dt>API para desarrolladores</dt>
+          <dd>Plantas, taxonomía, mapas y reportes se leen con una llave de solo lectura que se crea desde el Perfil de la app. <a href="../desarrolladores/">Ver la documentación</a>.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="panel-tinta" id="stack">
+    <div class="wrap">
+      <h2>Arquitectura de microservicios</h2>
+      <p class="intro">La app móvil —único cliente de referencia— habla por HTTPS con un API Gateway (BFF) que valida el token y enruta por TCP a microservicios aislados: usuarios, plantas y mapas, reportes, imágenes y notificaciones. El backend expone una API consumible por distintos clientes.</p>
+      <p class="rec-actual" aria-hidden="true">Ejemplo: <b>Reportar una planta</b></p>
+      <p class="rec-texto" aria-live="polite">El gateway revisa el token y el permiso para reportar; Reportes guarda la observación, Plantas y mapas dice en qué zona y mapa está el ejemplar, y Notificaciones avisa a quien los sigue.</p>
+      <div class="diagrama" role="img" aria-label="La app móvil se conecta por NGINX al API Gateway, que enruta a cinco microservicios: usuarios, plantas y mapas, reportes, imágenes y notificaciones, cada uno con su base de datos.">
+        <div class="nodo"><b>App móvil</b><span>Expo · React Native</span></div>
+        <div class="flecha"><i class="pulso"></i></div>
+        <div class="nodo"><b>NGINX</b><span>Terminación TLS</span></div>
+        <div class="flecha"><i class="pulso"></i></div>
+        <div class="nodo gateway"><b>API Gateway</b><span>NestJS · JWT · permisos</span></div>
+        <div class="flecha"><i class="pulso"></i></div>
+        <ul class="servicios">
+            <li class="nodo" data-svc="usuarios"><b>Usuarios</b><span>Cuentas, permisos y bitácora</span><span class="base">MariaDB</span></li>
+            <li class="nodo" data-svc="plantas"><b>Plantas y mapas</b><span>Taxonomía, ortofotos y georreferencia</span><span class="base">MariaDB</span></li>
+            <li class="nodo" data-svc="reportes"><b>Reportes</b><span>Reportes, hilos y mediciones</span><span class="base">MariaDB</span></li>
+            <li class="nodo" data-svc="imagenes"><b>Imágenes</b><span>Fotos con autor y hora</span><span class="base">MariaDB</span></li>
+            <li class="nodo" data-svc="notificaciones"><b>Notificaciones</b><span>Suscripciones y avisos push</span><span class="base">MongoDB · BullMQ</span></li>
+        </ul>
+      </div>
+      <details class="tecnologias">
+        <summary><svg class="mas" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>Ver todas las tecnologías</summary>
+        <table class="stack-tabla">
+        <tbody>
+          <tr><th scope="row">Cliente móvil</th><td>Expo · React Native</td></tr>
+          <tr><th scope="row">Proxy inverso</th><td>NGINX <span class="nota">(terminación TLS)</span></td></tr>
+          <tr><th scope="row">Gateway · Servicios</th><td>NestJS <span class="nota">(REST en el gateway, TCP MessagePattern entre servicios)</span></td></tr>
+          <tr><th scope="row">Mapa</th><td>React Native Skia <span class="nota">(ortofoto y capas)</span></td></tr>
+          <tr><th scope="row">Ortofotos</th><td>Dron · QGIS <span class="nota">(complemento propio que publica la georreferencia)</span></td></tr>
+          <tr><th scope="row">ORM</th><td>TypeORM</td></tr>
+          <tr><th scope="row">Datos</th><td>MariaDB <span class="nota">(relacional)</span> · MongoDB <span class="nota">(notificaciones)</span></td></tr>
+          <tr><th scope="row">Colas</th><td>BullMQ · Redis</td></tr>
+          <tr><th scope="row">Push</th><td>Expo Push API <span class="nota">(sin Firebase)</span></td></tr>
+          <tr><th scope="row">Correo</th><td>Nodemailer · SMTP</td></tr>
+          <tr><th scope="row">Auth</th><td>JWT <span class="nota">(Passport · bcrypt)</span> · RBAC por permisos</td></tr>
+          <tr><th scope="row">Framework interno</th><td>kawi-aa-nestjs <span class="nota">(CRUD, filtros y paginación)</span></td></tr>
+          <tr><th scope="row">Despliegue</th><td>Docker · Compose · Cloudflare</td></tr>
+        </tbody>
+      </table>
+      </details>
+      <a class="btn lima" href="../desarrolladores/">Ver la API para desarrolladores</a>
+    </div>
+  </section>
+
+  <section class="panel" id="preguntas">
+    <div class="wrap sec-grid">
+      <div>
+        <h2>Preguntas frecuentes</h2>
+        <p class="intro">Sobre la instalación, las actualizaciones y el acceso.</p>
+      </div>
+      <div class="acc faq">
+        <details>
+          <summary><h3>¿Hay versión para iPhone?</h3><svg class="marcador" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="cuerpo"><p>No por ahora. La app se distribuye solo para Android 7.0 o superior con procesador de 64 bits, que son casi todos los teléfonos de los últimos años.</p></div>
+        </details>
+        <details>
+          <summary><h3>¿Por qué no está en Play Store?</h3><svg class="marcador" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="cuerpo"><p>CuFlora es un proyecto académico en desarrollo y por ahora la usa un grupo cerrado. Distribuir el APK directamente permite publicar cambios sin esperar la revisión de la tienda.</p><p>El archivo siempre se descarga desde GitHub. Para comprobar que no se alteró, compara su huella SHA-256 con la de esta página.</p></div>
+        </details>
+        <details>
+          <summary><h3>¿Cómo actualizo la app?</h3><svg class="marcador" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="cuerpo"><p>Descarga el APK nuevo desde esta página e instálalo encima. No hace falta desinstalar, y conservas tu sesión y las ortofotos guardadas.</p><p>Si tenías una versión de prueba anterior a la 1.1.0 y Android avisa de un conflicto con el paquete, desinstálala primero: esas versiones se firmaban con otra llave.</p></div>
+        </details>
+        <details>
+          <summary><h3>¿Qué permisos pide y para qué?</h3><svg class="marcador" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="cuerpo"><p><b>Cámara</b>, para las fotos de los reportes, y <b>ubicación</b>, para la lectura GPS de la observación y para mostrarte en el mapa. Cada foto guarda quién la subió y a qué hora se tomó.</p></div>
+        </details>
+        <details>
+          <summary><h3>¿Funciona sin señal?</h3><svg class="marcador" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="cuerpo"><p>Las ortofotos se guardan en el teléfono después de verlas por primera vez, así que el mapa carga rápido en campo. Para enviar reportes sí se necesita conexión; si el servidor no responde, la app te avisa.</p></div>
+        </details>
+        <details>
+          <summary><h3>¿Cómo consigo una cuenta?</h3><svg class="marcador" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="cuerpo"><p>Toca «Registrarse» en la app y usa tu correo institucional de la UdeG (@alumnos.udg.mx o @academicos.udg.mx). Una cuenta nueva solo consulta; al confirmar tu correo ya puedes registrar y reportar. Si no tienes correo de la UdeG, escribe a <a href="mailto:claudio.rodriguez4333@alumnos.udg.mx?subject=Cuenta%20CuFlora">claudio.rodriguez4333@alumnos.udg.mx</a>.</p></div>
+        </details>
+        <details>
+          <summary><h3>¿Puedo usar CuFlora en otro jardín?</h3><svg class="marcador" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="cuerpo"><p>Sí. El backend se instala en un servidor propio y cada módulo (reportes, imágenes, notificaciones…) se puede apagar si no se necesita. En la app, el servidor se elige al iniciar sesión, sin recompilarla. Para coordinarlo escribe a <a href="mailto:claudio.rodriguez4333@alumnos.udg.mx?subject=CuFlora%20en%20otro%20jard%C3%ADn">claudio.rodriguez4333@alumnos.udg.mx</a>.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="descarga" style="background: var(--lima)">
+    <div class="wrap sec-grid">
+      <div>
+        <h2>Instala CuFlora en tu Android</h2>
+        <p class="intro">La app se distribuye como APK, fuera de Play Store. Instalarla toma un par de minutos.</p>
+      </div>
+      <div class="descarga-cols">
+        <div class="apk">
+          <h3>CuFlora para Android</h3>
+          <a class="btn" href="https://github.com/LaBoa99/cuflora-info/releases/latest/download/cuflora.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Descargar APK</a>
+          <dl>
+            <dt>Versión</dt><dd>1.2.5 · 10 dic 2026</dd>
+            <dt>Tamaño</dt><dd>56 MB</dd>
+            <dt>Requiere</dt><dd>Android 7.0 o superior, procesador de 64 bits (ARM)</dd>
+            <dt>SHA-256</dt><dd><code>a71af4053d8513e39a0473650e94f8b21cc7bcc1589c048a648088785c4e1102</code></dd>
+          </dl>
+          <p class="otras">Notas y versiones anteriores en <a href="https://github.com/LaBoa99/cuflora-info/releases">GitHub Releases</a>.</p>
+        </div>
+        <ol class="pasos">
+          <li><div><h3>Descarga el APK desde el teléfono</h3><p>Abre esta página en el navegador de tu Android y toca “Descargar APK”. Si avisa que el archivo puede ser dañino, elige “Descargar de todos modos”: lo dice de cualquier app que no viene de Play Store.</p></div></li>
+          <li><div><h3>Permite instalar apps desconocidas</h3><p>Al abrir el archivo, Android pedirá permiso para que tu navegador (o tu app de archivos) instale apps. Activa “Permitir de esta fuente” y regresa.</p></div></li>
+          <li><div><h3>Instala y abre CuFlora</h3><p>Toca “Instalar”. Si Play Protect pregunta, elige “Instalar de todos modos”. Ya instalada, puedes quitarle ese permiso al navegador.</p></div></li>
+          <li><div><h3>Inicia sesión</h3><p>Regístrate con tu correo de la UdeG, o entra con tu cuenta, y acepta los permisos de cámara y ubicación cuando la app los pida.</p></div></li>
+        </ol>
+        <div class="cuenta">
+          <h3>¿Necesitas una cuenta?</h3>
+          <p>Regístrate desde la app con tu correo institucional de la UdeG (@alumnos.udg.mx o @academicos.udg.mx). Si no tienes uno, escribe a <a href="mailto:claudio.rodriguez4333@alumnos.udg.mx?subject=Cuenta%20CuFlora">claudio.rodriguez4333@alumnos.udg.mx</a> con tu nombre y para qué la usarás.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>CuFlora · la app del <a href="../">Jardín Etnobiológico de Jalisco</a> · CUValles, Universidad de Guadalajara · © 2026</span>
+    <span><a href="../wiki/">Plantas del jardín</a> · <a href="https://github.com/LaBoa99/cuflora-info/releases">Descargas</a> · <a href="../desarrolladores/">API para desarrolladores</a></span>
+  </div>
+</footer>
+
+<script src="../assets/hero.js" defer></script>
+</body>
+</html>

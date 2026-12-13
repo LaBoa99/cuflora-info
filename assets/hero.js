@@ -135,8 +135,11 @@ if (pliego) {
     const pon = () => {
       Object.assign(img, { src: f.dataset.img, alt: f.dataset.alt, width: f.dataset.w, height: f.dataset.h });
       document.getElementById('pliego-nombre').textContent = f.dataset.nombre;
+      document.getElementById('pliego-nombre').classList.toggle('cientifico', 'cientifico' in f.dataset);
       document.getElementById('pliego-col').textContent = f.dataset.col;
       document.getElementById('pliego-nota').textContent = f.dataset.nota;
+      const enlace = document.getElementById('pliego-enlace');
+      if (enlace) Object.assign(enlace, { href: f.dataset.href, textContent: f.dataset.href.startsWith('#') ? 'Ver la colección →' : 'Ver en la wiki →' });
       img.classList.remove('sale');
       pliego.classList.remove('cambia'); void pliego.offsetWidth; pliego.classList.add('cambia');
     };
@@ -153,8 +156,25 @@ if (pliego) {
 
 // Cifras y familias vivas: la wiki exporta el catálogo cada noche (wiki/datos/catalogo.json);
 // el HTML trae las del último despliegue, así que sin red o sin JSON la página sigue completa.
+// La ruta sale de la del script (assets/hero.js) para servir igual en / y en /cuflora/.
+const RAIZ = new URL('..', document.currentScript?.src || location.href);
 if (document.querySelector('[data-cifra]')) {
-  fetch('wiki/datos/catalogo.json').then(r => r.ok ? r.json() : null).then(c => {
+  fetch(new URL('wiki/datos/catalogo.json', RAIZ)).then(r => r.ok ? r.json() : null).then(c => {
+    if (!c) return;
+    // El ejemplar del letrero: su ficha y su número de ejemplares salen del catálogo (los ids cambian al resembrar).
+    const sp = c.especies.find(x => x.cientifico === 'Agave chazaroi');
+    const flora = document.querySelector('.indice-lista a[href="#flora"]');
+    if (sp && flora) {
+      flora.dataset.href = `wiki/#/especie/${sp.id}`;
+      flora.dataset.nota = `${sp.ejemplares} ejemplares en el jardín, cada uno con su número y su lugar en el mapa.`;
+      const enlace = document.getElementById('pliego-enlace');
+      if (enlace && flora.getAttribute('aria-current') === 'true') {
+        enlace.href = flora.dataset.href;
+        document.getElementById('pliego-nota').textContent = flora.dataset.nota;
+      }
+    }
+    return c;
+  }).then(c => {
     if (!c) return;
     const fams = c.familias.filter(f => f.nombre !== 'Sin determinar').sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
     const cifras = { ejemplares: c.ejemplares.length, familias: fams.length, especies: c.especies.length };
@@ -166,3 +186,9 @@ if (document.querySelector('[data-cifra]')) {
     }));
   }).catch(() => {});
 }
+
+const buscaPortada = document.querySelector('.buscador-portada');
+if (buscaPortada) buscaPortada.addEventListener('submit', e => {
+  e.preventDefault();
+  location.href = `wiki/#/buscar?q=${encodeURIComponent(buscaPortada.q.value)}`;
+});

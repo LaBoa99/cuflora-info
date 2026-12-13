@@ -80,6 +80,7 @@ header {
   text-underline-offset: 0.35em;
   transition: text-underline-offset var(--t-fast) var(--ease);
 }
+.nav-links a, .marca { white-space: nowrap; }
 .nav-links a:hover, .nav-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.25em; }
 @media (max-width: 40rem) {
   .nav { flex-wrap: wrap; }
@@ -587,7 +588,8 @@ footer { padding-block: 2.2rem; }
   transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .indice-lista b { font-weight: 850; font-stretch: 115%; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.indice-lista a:hover, .indice-lista a[aria-current="true"] { background: var(--tinta); color: var(--lima); }
+.indice-lista a:hover { background: var(--tinta); color: var(--lima); }
+.indice-lista a[aria-current="true"]:not(:hover) { background: rgba(19, 24, 7, 0.1); }
 .indice-lista a:focus-visible { outline-offset: -2px; }
 @media (max-width: 48rem) {
   /* En el teléfono el pliego entra en la primera pantalla: título, ejemplar y luego el índice */
@@ -597,7 +599,8 @@ footer { padding-block: 2.2rem; }
   .indice h1 { order: -2; margin-top: 1.6rem; }
   .indice .lead { order: -1; margin-top: 0.6rem; margin-bottom: 1.2rem; font-size: 0.98rem; }
   .indice-lista { margin-top: 1.4rem; }
-  .indice .hero-cta { margin-bottom: 2rem; }
+  .indice .buscador-portada { order: -1; margin-top: 0; margin-bottom: 1.4rem; }
+  .indice-lista { margin-bottom: 2rem; }
   .pliego { border-right: 0; border-block: 1px solid var(--tinta); padding: 1rem clamp(1.25rem, 4vw, 2.5rem); grid-template-rows: auto auto; }
   .pliego-foto { aspect-ratio: 16 / 10; min-height: 0; }
 }
@@ -655,7 +658,7 @@ footer { padding-block: 2.2rem; }
   font-weight: 900; font-stretch: 122%; text-transform: uppercase;
   font-size: clamp(1.45rem, 2.6vw, 2.2rem); line-height: 1.02; letter-spacing: -0.02em; max-width: 16ch; text-wrap: balance;
 }
-#cuflora { border-top: 1px solid var(--tinta); }
+
 
 /* Contacto */
 .datos { display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--hairline); }
@@ -697,3 +700,33 @@ footer { padding-block: 2.2rem; }
 .wiki-fotos { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.6rem; max-width: 56rem; }
 .wiki-fotos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--tinta); }
 .wiki-mas .indice-lista { margin-top: 0.9rem; max-width: 46rem; }
+
+/* ---------- Reorganización: el jardín manda, CuFlora en una banda y en /cuflora/ ---------- */
+.buscador-portada { margin-top: clamp(1.4rem, 3vw, 2rem); max-width: 32rem; }
+.buscador-portada label { font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+.etiqueta dd a { color: inherit; font-weight: 650; text-underline-offset: 0.2em; }
+
+/* Fotos de campo fechadas bajo la vista aérea: verticales, pie fuera de la foto */
+.campo-fotos { list-style: none; margin-top: clamp(1.2rem, 3vw, 1.8rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.6rem, 1.5vw, 1rem); }
+.campo-fotos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--tinta); }
+.campo-fotos figcaption { margin-top: 0.45rem; font-size: 0.88rem; font-weight: 650; }
+@media (max-width: 48rem) { .campo-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* La banda del inventario: lo único de CuFlora en la portada */
+.inventario { border-top: 1px solid var(--tinta); }
+.inventario-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.inventario-foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--tinta); }
+.inventario-foto figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--oliva); }
+.inventario-texto .intro { margin-top: 0.9rem; }
+.inventario-texto .etiqueta { margin-top: 1.4rem; max-width: 26rem; }
+.inventario-texto .etiqueta dd { font-weight: 800; font-stretch: 115%; font-variant-numeric: tabular-nums; }
+.inventario-texto .hero-cta { margin-top: 1.5rem; }
+@media (max-width: 48rem) { .inventario-grid { grid-template-columns: 1fr; } }
+
+/* /cuflora/: de quién es la app, justo bajo el sello */
+.de-jej { margin-top: 0.8rem; font-weight: 650; color: var(--oliva-lima); }
+.de-jej a { color: var(--tinta); text-underline-offset: 0.22em; }
+.hero-ficha h1 { font-weight: 900; font-stretch: 122%; text-transform: uppercase; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+.etiqueta b.cientifico { font-style: italic; }
+/* El encabezado usa el mismo marco que la portada (72rem) y separa la marca del menú */
+header .wrap.nav { max-width: none; padding-inline: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 72rem) / 2)); gap: 2.5rem; }
