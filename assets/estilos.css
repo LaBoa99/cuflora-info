@@ -677,29 +677,60 @@ footer { padding-block: 2.2rem; }
 .acc svg.marcador, .carr-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: square; }
 .carr-btn svg { width: 1.15rem; height: 1.15rem; vertical-align: middle; }
 
-/* ---------- Wiki pública (wiki/) ---------- */
+/* ---------- Wiki pública (wiki/): columnas familia → género → especie → letrero ---------- */
 .wiki:focus { outline: none; }
-.wiki-cab { background: var(--lima); border-bottom: 1px solid var(--tinta); }
-.wiki-cab h1 { font-weight: 900; font-stretch: 122%; text-transform: uppercase; font-size: clamp(1.9rem, 4.4vw, 3.4rem); line-height: 0.98; letter-spacing: -0.025em; }
-.wiki-cab .lead { margin-top: 0.9rem; max-width: 36rem; color: var(--oliva-lima); }
-.buscador { margin-top: 1.6rem; max-width: 36rem; }
+.wiki-marco { padding-inline: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 72rem) / 2)); }
+.wiki-cab { background: var(--lima); border-bottom: 1px solid var(--tinta); padding-block: clamp(1.4rem, 3vw, 2rem) clamp(1.2rem, 2.5vw, 1.6rem); }
+.wiki-cab-in { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; flex-wrap: wrap; }
+.wiki-cab h1 { margin-top: 0.4rem; font-weight: 900; font-stretch: 122%; text-transform: uppercase; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 0.98; letter-spacing: -0.025em; }
+.wiki-resumen { margin-top: 0.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.buscador { flex: 0 1 28rem; }
 .buscador label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
 .buscador div { display: flex; }
 .buscador input { flex: 1; min-width: 0; font: inherit; padding: 0.7rem 0.9rem; border: 1px solid var(--tinta); border-right: 0; background: var(--panel); color: var(--tinta); border-radius: 0; }
 .buscador input:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
-.migas { font-size: 0.92rem; color: var(--oliva); margin-bottom: 1.2rem; }
-.migas a { color: var(--tinta); font-weight: 650; text-underline-offset: 0.25em; }
-#vista > .etiqueta { max-width: 40rem; }
-#vista .etiqueta dd a { color: var(--tinta); font-weight: 650; }
-#vista .sec-tit { margin-top: clamp(1.8rem, 4vw, 2.5rem); }
-#vista > .sec-tit:first-child { margin-top: 0; }
-#vista .indice-lista { margin-top: 0.9rem; max-width: 46rem; }
-#vista .indice-lista a { font-size: 1.02rem; }
-.wiki-desc { margin-top: 1.1rem; max-width: 40rem; color: var(--oliva); }
-.wiki-aviso { color: var(--oliva); }
-.wiki-fotos { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.6rem; max-width: 56rem; }
+.migas { font-size: 0.92rem; font-weight: 600; }
+.migas a { color: var(--tinta); text-underline-offset: 0.25em; }
+
+.wiki-cuerpo { background: var(--panel); border-bottom: 1px solid var(--tinta); padding-block: 0; }
+.columnas { display: grid; grid-template-columns: 15rem 12rem 16rem minmax(0, 1fr); border-left: 1px solid var(--tinta); }
+.col { border-right: 1px solid var(--tinta); min-width: 0; padding-block: 0; }
+.col h2, .ficha-sub { margin: 0; line-height: 1.25; font-stretch: 100%; text-transform: none; letter-spacing: 0; font-size: 0.88rem; font-weight: 800; padding: 0.75rem 1rem; border-bottom: 1px solid var(--tinta); }
+.col ul { list-style: none; max-height: min(68svh, 44rem); overflow-y: auto; overscroll-behavior: contain; }
+.col a { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; padding: 0.55rem 1rem; border-bottom: 1px solid rgba(19, 24, 7, 0.16); text-decoration: none; font-weight: 650; font-size: 0.98rem; transition: background-color var(--t-fast) var(--ease); }
+.col a b { font-weight: 850; font-stretch: 115%; font-variant-numeric: tabular-nums; }
+.col a:hover { background: rgba(19, 24, 7, 0.08); }
+.col a[aria-current="true"] { background: var(--tinta); color: var(--lima); }
+.col a:focus-visible { outline-offset: -3px; }
+.col a.pendiente span { color: var(--oliva); font-style: italic; }
+.col-vacia { padding: 0.9rem 1rem; color: var(--oliva); font-size: 0.95rem; }
+.wiki-ficha { padding: clamp(1rem, 2.5vw, 1.6rem); min-width: 0; }
+.wiki-ficha > .etiqueta { max-width: 32rem; }
+.wiki-ficha .ficha-sub { padding: 1.4rem 0 0.5rem; border-bottom: 0; }
+.wiki-ficha .indice-lista { margin-top: 0; max-width: 32rem; }
+.wiki-ficha .col-vacia { padding-inline: 0; }
+.ejemplares { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; max-width: 34rem; }
+.ejemplares a { display: block; min-width: 3rem; padding: 0.3rem 0.5rem; text-align: center; border: 1px solid var(--tinta); text-decoration: none; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.ejemplares a:hover { background: var(--lima); }
+.ejemplares a[aria-current="true"] { background: var(--tinta); color: var(--lima); }
+.wiki-desc { margin-top: 1rem; max-width: 34rem; color: var(--oliva); }
+.wiki-aviso { color: var(--oliva); padding-block: 2rem; }
+.wiki-fotos { margin-top: 1.2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.5rem; max-width: 40rem; }
 .wiki-fotos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--tinta); }
+.resultados { padding-block: clamp(1.5rem, 4vw, 2.5rem); }
+.resultados .indice-lista { margin-top: 0.9rem; max-width: 46rem; }
 .wiki-mas .indice-lista { margin-top: 0.9rem; max-width: 46rem; }
+@media (max-width: 62rem) { .columnas { grid-template-columns: 13rem 10rem 14rem minmax(0, 1fr); } }
+@media (max-width: 48rem) {
+  /* En el teléfono las columnas son pasos: solo la que toca elegir (o la ficha); las migas llevan atrás */
+  .columnas { display: block; border-left: 0; }
+  .col, .wiki-ficha { display: none; border-right: 0; }
+  .col.actual, .wiki-ficha.actual { display: block; }
+  .col ul { max-height: none; }
+  .wiki-marco#vista { padding-inline: 0; }
+  .wiki-ficha { padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+  .resultados { padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+}
 
 /* ---------- Reorganización: el jardín manda, CuFlora en una banda y en /cuflora/ ---------- */
 .buscador-portada { margin-top: clamp(1.4rem, 3vw, 2rem); max-width: 32rem; }
@@ -730,3 +761,10 @@ footer { padding-block: 2.2rem; }
 .etiqueta b.cientifico { font-style: italic; }
 /* El encabezado usa el mismo marco que la portada (72rem) y separa la marca del menú */
 header .wrap.nav { max-width: none; padding-inline: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 72rem) / 2)); gap: 2.5rem; }
+/* Llamado a CuFlora bajo el índice: una línea, sin competir con el buscador */
+.cta-cuflora { margin-top: clamp(1.2rem, 2.5vw, 1.6rem); display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; font-size: 0.95rem; max-width: 34rem; }
+.cta-cuflora img { border: 1px solid var(--tinta); flex: none; }
+.cta-cuflora span { flex: 1 1 16rem; color: var(--oliva-lima); }
+.cta-cuflora b { color: var(--tinta); }
+.cta-cuflora a { font-weight: 750; color: var(--tinta); text-underline-offset: 0.22em; white-space: nowrap; }
+@media (max-width: 48rem) { .indice .cta-cuflora { margin-top: 0; margin-bottom: 2rem; } .indice-lista { margin-bottom: 1.2rem; } }
