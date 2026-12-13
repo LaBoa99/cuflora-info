@@ -1,0 +1,39 @@
+# Exporta el catálogo de CuFlora a wiki/ cada noche. La llave vive solo en el secreto
+# CUFLORA_API_KEY (llave de solo lectura creada en la app: Perfil → Llaves de API).
+name: Wiki del jardín
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # 3:17 a. m. en Guadalajara
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  exportar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ImageMagick
+        run: command -v magick || command -v convert || (sudo apt-get update && sudo apt-get install -y imagemagick)
+      - name: Exportar catálogo
+        env:
+          CUFLORA_API_KEY: ${{ secrets.CUFLORA_API_KEY }}
+          CUFLORA_API_URL: ${{ vars.CUFLORA_API_URL || 'https://cuflora.kawi.page' }}
+        run: node scripts/exportar-wiki.mjs
+      - name: Publicar si cambió
+        run: |
+          git add wiki/datos wiki/fotos
+          if git diff --cached --quiet; then echo "Sin cambios en el catálogo."; exit 0; fi
+          git -c user.name="cuflora-wiki" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Wiki: catálogo actualizado desde CuFlora"
+          git push

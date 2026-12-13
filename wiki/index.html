@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiki del jardín · Jardín Etnobiológico de Jalisco</title>
+<meta name="description" content="Catálogo público de las plantas del Jardín Etnobiológico de Jalisco: familias, géneros, especies y ejemplares registrados en CuFlora.">
+<meta name="theme-color" content="#A6F750">
+<link rel="canonical" href="https://info.cuflora.kawi.page/wiki/">
+<link rel="icon" type="image/svg+xml" href="../assets/jej/jej.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilos.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="marca" href="../"><img src="../assets/jej/jej.svg" alt="" width="30" height="30"><span><span class="largo">Jardín Etnobiológico de Jalisco</span><span class="corto">JEJ</span></span></a>
+    <div class="nav-der">
+      <nav class="nav-links" aria-label="Secciones">
+        <a href="#/">Wiki</a>
+        <a href="../#colecciones">Colecciones</a>
+        <a href="../#cuflora">CuFlora</a>
+        <a href="../#contacto">Contacto</a>
+      </nav>
+      <a class="btn-nav" href="../#descarga">Descargar CuFlora</a>
+    </div>
+  </div>
+</header>
+
+<main id="wiki" class="wiki" tabindex="-1">
+  <section class="wiki-cab">
+    <div class="wrap">
+      <h1>Wiki del jardín</h1>
+      <p class="lead">Las plantas del jardín como las registra CuFlora: familia, género, especie y cada ejemplar. Sin cuenta y sin instalar nada.</p>
+      <form class="buscador" role="search" action="#/buscar">
+        <label for="q">Buscar una planta</label>
+        <div><input id="q" name="q" type="search" placeholder="Nombre científico o común" autocomplete="off"><button class="btn" type="submit">Buscar</button></div>
+      </form>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="wrap" id="vista" aria-live="polite">
+      <p class="wiki-aviso">Cargando el catálogo…</p>
+    </div>
+  </section>
+  <section class="panel wiki-mas">
+    <div class="wrap">
+      <h2 class="sec-tit">También en el jardín</h2>
+      <ul class="indice-lista">
+        <li><a href="../#fauna"><span>Fauna: peces Goodeidae</span><b>2</b></a></li>
+        <li><a href="../#sonoteca"><span>Sonoteca: archivos sonoros</span><b>102</b></a></li>
+        <li><a href="../#arqueologia"><span>Arqueología: isletas del Complejo Grillo</span><b>450–900 d. C.</b></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Jardín Etnobiológico de Jalisco · CUValles, Universidad de Guadalajara</span>
+    <span>Datos de <a href="../#cuflora">CuFlora</a>, actualizados cada noche</span>
+  </div>
+</footer>
+
+<script src="wiki.js" defer></script>
+</body>
+</html>
