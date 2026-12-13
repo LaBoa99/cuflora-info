@@ -118,3 +118,35 @@ if (diagrama) {
     }, { threshold: 0.4 }).observe(diagrama);
   }
 }
+
+// Portada: cada fila del índice monta su ejemplar en el pliego (foto y etiqueta).
+const pliego = document.querySelector('.pliego');
+if (pliego) {
+  const img = document.getElementById('pliego-img');
+  const filas = [...document.querySelectorAll('.indice-lista a')];
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  filas.forEach(f => new Image().src = f.dataset.img);          // precarga para que el cambio no parpadee
+  let actual = filas[0], t = 0;
+  const monta = f => {
+    if (f === actual) return;
+    actual = f;
+    filas.forEach(x => x.setAttribute('aria-current', x === f));
+    clearTimeout(t);
+    const pon = () => {
+      Object.assign(img, { src: f.dataset.img, alt: f.dataset.alt, width: f.dataset.w, height: f.dataset.h });
+      document.getElementById('pliego-nombre').textContent = f.dataset.nombre;
+      document.getElementById('pliego-col').textContent = f.dataset.col;
+      document.getElementById('pliego-nota').textContent = f.dataset.nota;
+      img.classList.remove('sale');
+      pliego.classList.remove('cambia'); void pliego.offsetWidth; pliego.classList.add('cambia');
+    };
+    if (quieto) return pon();
+    img.classList.add('sale');
+    t = setTimeout(pon, 180);
+  };
+  filas[0].setAttribute('aria-current', 'true');
+  filas.forEach(f => {
+    f.addEventListener('pointerenter', () => monta(f));
+    f.addEventListener('focus', () => monta(f));
+  });
+}

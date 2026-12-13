@@ -379,8 +379,8 @@ section { padding-block: clamp(2.8rem, 6vw, 4.5rem); }
 .tecnologias { margin-top: clamp(1.8rem, 4vw, 2.5rem); border-top: 1px solid var(--hairline-inv); }
 .tecnologias summary { cursor: pointer; list-style: none; padding-block: 0.9rem; font-weight: 700; color: var(--lima); }
 .tecnologias summary::-webkit-details-marker { display: none; }
-.tecnologias summary::before { content: "+"; display: inline-block; width: 1.2rem; transition: transform var(--t-med) var(--ease); }
-.tecnologias[open] summary::before { transform: rotate(45deg); }
+.tecnologias .mas { width: 0.85rem; height: 0.85rem; margin-right: 0.45rem; vertical-align: -0.05em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: square; transition: transform var(--t-med) var(--ease); }
+.tecnologias[open] .mas { transform: rotate(45deg); }
 .tecnologias summary:focus-visible { outline: 2px solid var(--lima); outline-offset: 3px; }
 .panel-tinta .sec-grid .intro { color: rgba(247, 250, 238, 0.72); line-height: 1.6; }
 
@@ -536,3 +536,136 @@ footer { padding-block: 2.2rem; }
 .carrusel.vivo .diapo:not(.activa) .acciones li { translate: 0 0.6rem; opacity: 0; transition-delay: 0ms; }
 .defs.revela > div { transition: translate 480ms var(--ease), opacity 480ms var(--ease); transition-delay: calc(var(--n, 0) * 80ms); }
 .defs.revela:not(.visto) > div { translate: 0 0.75rem; opacity: 0; }
+
+/* ---------- Fusión JEJ + CuFlora: el jardín como herbario ---------- */
+.marca .corto { display: none; }
+@media (max-width: 62rem) { .marca .largo { display: none; } .marca .corto { display: inline; } }
+
+/* Portada: el pliego (ejemplar montado con su etiqueta) y el índice de colecciones en lima */
+.herbario {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  min-height: min(calc(100svh - 3.5rem), 54rem);
+  border-bottom: 1px solid var(--tinta);
+}
+.pliego {
+  background: var(--panel);
+  border-right: 1px solid var(--tinta);
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  padding-left: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 72rem) / 2));
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.pliego-foto { border: 1px solid var(--tinta); background: var(--tinta); overflow: hidden; min-height: 18rem; position: relative; }
+.pliego-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--t-med) var(--ease), scale 600ms var(--ease); }
+.pliego-foto img.sale { opacity: 0; scale: 1.02; }
+.etiqueta { border: 1px solid var(--tinta); }
+.pliego .etiqueta { border-top: 0; background: var(--panel); }
+.etiqueta b { display: block; padding: 0.75rem 1.1rem; background: var(--tinta); color: var(--lima); font-weight: 850; font-stretch: 115%; font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.15; }
+.etiqueta dl { display: grid; grid-template-columns: auto 1fr; }
+.etiqueta dt, .etiqueta dd { padding: 0.6rem 0; border-bottom: 1px solid var(--hairline); font-size: 0.95rem; }
+.etiqueta dt { padding-inline: 1.1rem 1.5rem; font-weight: 700; }
+.etiqueta dd { padding-right: 1.1rem; color: var(--oliva); }
+.etiqueta dl > :nth-last-child(-n+2) { border-bottom: 0; }
+.pliego.cambia .etiqueta b, .pliego.cambia .etiqueta dd { animation: entra 360ms var(--ease) backwards; }
+.indice {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3.5rem);
+  padding-right: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 72rem) / 2));
+}
+.indice h1 {
+  font-weight: 900; font-stretch: 122%; text-transform: uppercase;
+  font-size: clamp(1.9rem, 3.4vw, 3.6rem); line-height: 0.98; letter-spacing: -0.025em; text-wrap: balance;
+  animation: entra 480ms var(--ease) backwards;
+}
+.indice .lead { margin-top: 1.1rem; font-size: clamp(1.02rem, 1.6vw, 1.15rem); max-width: 30rem; color: var(--oliva-lima); }
+.indice-lista { list-style: none; margin-top: clamp(1.4rem, 3vw, 2rem); border-top: 1px solid var(--tinta); }
+.indice-lista a {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: 0.7rem 0.9rem; border-bottom: 1px solid rgba(19, 24, 7, 0.22);
+  text-decoration: none; font-weight: 700; font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.indice-lista b { font-weight: 850; font-stretch: 115%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.indice-lista a:hover, .indice-lista a[aria-current="true"] { background: var(--tinta); color: var(--lima); }
+.indice-lista a:focus-visible { outline-offset: -2px; }
+@media (max-width: 48rem) {
+  /* En el teléfono el pliego entra en la primera pantalla: título, ejemplar y luego el índice */
+  .herbario { grid-template-columns: 1fr; min-height: 0; background: var(--lima); }
+  .indice { display: contents; }
+  .indice > * { margin-inline: clamp(1.25rem, 4vw, 2.5rem); }
+  .indice h1 { order: -2; margin-top: 1.6rem; }
+  .indice .lead { order: -1; margin-top: 0.6rem; margin-bottom: 1.2rem; font-size: 0.98rem; }
+  .indice-lista { margin-top: 1.4rem; }
+  .indice .hero-cta { margin-bottom: 2rem; }
+  .pliego { border-right: 0; border-block: 1px solid var(--tinta); padding: 1rem clamp(1.25rem, 4vw, 2.5rem); grid-template-rows: auto auto; }
+  .pliego-foto { aspect-ratio: 16 / 10; min-height: 0; }
+}
+
+/* Vista aérea y títulos de sección sin columna */
+.vista { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.vista img { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 520; object-fit: cover; border: 1px solid var(--tinta); }
+.vista figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--oliva); }
+.sec-tit { font-weight: 850; font-stretch: 118%; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.08; letter-spacing: -0.015em; }
+
+/* Colecciones: cada una es una hoja de herbario, foto montada y etiqueta */
+.hoja {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3rem); align-items: start;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem); padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--tinta);
+}
+.hoja:nth-of-type(even) .hoja-foto { order: 2; }
+.hoja-foto > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--tinta); }
+.hoja-foto.peces { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.peces figure img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--tinta); }
+.peces figcaption { margin-top: 0.35rem; font-size: 0.95rem; }
+.hoja-texto > p { margin-top: 1.1rem; color: var(--oliva); font-size: 0.98rem; max-width: 38rem; }
+.hoja-texto .btn { margin-top: 1.3rem; }
+.familias { list-style: none; margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.familias li { border: 1px solid var(--hairline); padding: 0.2rem 0.55rem; font-size: 0.88rem; }
+.lugares { margin-top: 1.1rem; display: grid; gap: 0.8rem; }
+.lugares dt { font-weight: 700; }
+.lugares dd { color: var(--oliva); font-size: 0.95rem; }
+@media (max-width: 48rem) {
+  .hoja { grid-template-columns: 1fr; }
+  .hoja:nth-of-type(even) .hoja-foto { order: 0; }
+}
+
+/* Galería del jardín: tira horizontal con scroll-snap */
+.galeria {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(15rem, 30vw, 24rem);
+  gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding-inline: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 64rem) / 2 + clamp(1.25rem, 4vw, 2.5rem)));
+  scroll-padding-inline: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 64rem) / 2 + clamp(1.25rem, 4vw, 2.5rem)));
+  padding-bottom: 0.8rem;
+  scrollbar-color: var(--tinta) transparent; scrollbar-width: thin;
+}
+.galeria img { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 680; object-fit: cover; scroll-snap-align: start; border: 1px solid var(--tinta); }
+.galeria:focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; }
+
+/* CuFlora dentro del sitio del jardín: el bloque de la marca usa h2 */
+.hero-ficha h2 {
+  margin-top: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 900; font-stretch: 122%; text-transform: uppercase;
+  font-size: clamp(1.45rem, 2.6vw, 2.2rem); line-height: 1.02; letter-spacing: -0.02em; max-width: 16ch; text-wrap: balance;
+}
+#cuflora { border-top: 1px solid var(--tinta); }
+
+/* Contacto */
+.datos { display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--hairline); }
+.datos dt, .datos dd { padding: 0.75rem 0; border-bottom: 1px solid var(--hairline); }
+.datos dt { font-weight: 700; padding-right: 1.5rem; }
+.datos dd { color: var(--oliva); overflow-wrap: anywhere; }
+.datos a, .equipo a { color: var(--tinta); font-weight: 650; }
+.equipo-tit { margin-top: 2rem; font-weight: 750; font-size: 1.05rem; }
+.equipo { list-style: none; margin-top: 0.8rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem 1.5rem; }
+.equipo li { display: grid; grid-template-columns: 4rem 1fr; gap: 0.9rem; align-items: center; }
+.equipo img { width: 4rem; height: 4rem; object-fit: cover; border: 1px solid var(--tinta); filter: grayscale(1); }
+.equipo b { display: block; font-size: 0.98rem; line-height: 1.3; }
+.equipo span { display: block; font-size: 0.88rem; color: var(--oliva); overflow-wrap: break-word; }
+
+/* Íconos trazados (sustituyen glifos): mismo trazo que el de descarga */
+.acc svg.marcador, .carr-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: square; }
+.carr-btn svg { width: 1.15rem; height: 1.15rem; vertical-align: middle; }
