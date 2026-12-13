@@ -80,7 +80,7 @@ header {
   text-underline-offset: 0.35em;
   transition: text-underline-offset var(--t-fast) var(--ease);
 }
-.nav-links a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.25em; }
 @media (max-width: 40rem) {
   .nav { flex-wrap: wrap; }
   .nav-links { width: 100%; justify-content: space-between; gap: 0.6rem; padding-bottom: 0.55rem; }
@@ -623,7 +623,11 @@ footer { padding-block: 2.2rem; }
 .hoja-texto > p { margin-top: 1.1rem; color: var(--oliva); font-size: 0.98rem; max-width: 38rem; }
 .hoja-texto .btn { margin-top: 1.3rem; }
 .familias { list-style: none; margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.familias li { border: 1px solid var(--hairline); padding: 0.2rem 0.55rem; font-size: 0.88rem; }
+.familias li { border: 1px solid var(--hairline); font-size: 0.88rem; }
+.familias a { display: block; padding: 0.2rem 0.55rem; text-decoration: none; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.familias a:hover { background: var(--tinta); color: var(--lima); }
+.wiki-resumen { margin-top: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.indice-lista .pendiente span { color: var(--oliva); font-weight: 500; }
 .lugares { margin-top: 1.1rem; display: grid; gap: 0.8rem; }
 .lugares dt { font-weight: 700; }
 .lugares dd { color: var(--oliva); font-size: 0.95rem; }

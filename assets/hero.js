@@ -150,3 +150,19 @@ if (pliego) {
     f.addEventListener('focus', () => monta(f));
   });
 }
+
+// Cifras y familias vivas: la wiki exporta el catálogo cada noche (wiki/datos/catalogo.json);
+// el HTML trae las del último despliegue, así que sin red o sin JSON la página sigue completa.
+if (document.querySelector('[data-cifra]')) {
+  fetch('wiki/datos/catalogo.json').then(r => r.ok ? r.json() : null).then(c => {
+    if (!c) return;
+    const fams = c.familias.filter(f => f.nombre !== 'Sin determinar').sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+    const cifras = { ejemplares: c.ejemplares.length, familias: fams.length, especies: c.especies.length };
+    document.querySelectorAll('[data-cifra]').forEach(el => { el.textContent = cifras[el.dataset.cifra] ?? el.textContent; });
+    const ul = document.querySelector('.familias');
+    if (ul) ul.replaceChildren(...fams.map(f => {
+      const a = Object.assign(document.createElement('a'), { href: `wiki/#/familia/${f.id}`, textContent: f.nombre });
+      const li = document.createElement('li'); li.append(a); return li;
+    }));
+  }).catch(() => {});
+}

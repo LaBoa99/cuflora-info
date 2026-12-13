@@ -28,11 +28,14 @@ const porId = arr => new Map(arr.map(x => [x.id, x]));
 const ordenar = (arr, k) => [...arr].sort((a, b) => (a[k] || '').localeCompare(b[k] || '', 'es'));
 
 function inicio() {
+  const det = C.familias.filter(f => f.nombre !== 'Sin determinar'), pend = C.familias.filter(f => f.nombre === 'Sin determinar');
   const cols = COLECCIONES.map(g => C.generos.find(x => x.nombre === g)).filter(Boolean);
   return [
     cols.length ? [h('h2', { class: 'sec-tit' }, 'Colecciones'), lista(cols.map(g => fila(`#/genero/${g.id}`, g.nombre, n(g.ejemplares), true)))] : null,
-    h('h2', { class: 'sec-tit' }, `Familias (${C.familias.length})`),
-    lista(ordenar(C.familias, 'nombre').map(f => fila(`#/familia/${f.id}`, f.nombre, n(f.ejemplares)))),
+    h('h2', { class: 'sec-tit' }, `Familias (${det.length})`),
+    // «Sin determinar» agrupa los ejemplares que aún no se identifican: va al final y se dice así.
+    lista([...ordenar(det, 'nombre').map(f => fila(`#/familia/${f.id}`, f.nombre, n(f.ejemplares))),
+      ...pend.map(f => { const li = fila(`#/familia/${f.id}`, 'Sin determinar (por identificar)', n(f.ejemplares)); li.firstChild.classList.add('pendiente'); return li; })]),
   ];
 }
 
@@ -94,6 +97,8 @@ document.querySelector('.buscador').addEventListener('submit', e => {
 fetch('datos/catalogo.json')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(datos => {
+    document.getElementById('resumen').textContent =
+      `${datos.ejemplares.length} ejemplares · ${datos.especies.length} especies · ${datos.familias.filter(f => f.nombre !== 'Sin determinar').length} familias`;
     C = { ...datos, F: porId(datos.familias), G: porId(datos.generos), S: porId(datos.especies), E: porId(datos.ejemplares) };
     addEventListener('hashchange', () => { pinta(); scrollTo({ top: 0 }); });
     pinta();
